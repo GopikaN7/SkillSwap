@@ -1,0 +1,433 @@
+
+/* MAIN PAGE */
+
+.learn-page {
+    min-height: 100vh;
+    padding: 45px 7%;
+    background: linear-gradient(135deg, #eef2ff, #f8fafc);
+    font-family: Arial, sans-serif;
+    box-sizing: border-box;
+}
+
+.learn-header {
+    text-align: center;
+    max-width: 750px;
+    margin: 0 auto 35px;
+}
+
+.learn-tag {
+    display: inline-block;
+    background: #e0e7ff;
+    color: #5145cd;
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.learn-header h1 {
+    color: #20245c;
+    font-size: 36px;
+    margin: 18px 0 12px;
+}
+
+.learn-header p {
+    color: #69708a;
+    line-height: 1.7;
+    font-size: 15px;
+}
+
+.learn-actions {
+    display: flex;
+    justify-content: center;
+    margin: 30px 0;
+}
+
+.skill-search {
+    width: 100%;
+    max-width: 520px;
+    padding: 15px 20px;
+    border: 1px solid #dce1f0;
+    border-radius: 12px;
+    outline: none;
+    font-size: 14px;
+    background: white;
+    box-sizing: border-box;
+}
+
+.skill-search:focus {
+    border-color: #7165e8;
+    box-shadow: 0 0 0 3px #7165e820;
+}
+
+/* SKILL CARDS */
+
+.skills-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 35px;
+}
+
+.skill-card {
+    background: white;
+    border: 1px solid #e7e9f5;
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 8px 25px #303b6810;
+    transition: 0.25s ease;
+    min-width: 0;
+}
+
+.skill-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 35px #5145cd20;
+    border-color: #c7c2ff;
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.skill-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    background: #f0efff;
+    border-radius: 14px;
+    font-size: 23px;
+}
+
+.skill-category {
+    color: #6659d9;
+    background: #f0efff;
+    padding: 7px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.skill-card h2 {
+    color: #252858;
+    font-size: 22px;
+    margin: 0 0 12px;
+    text-transform: capitalize;
+}
+
+.skill-description {
+    color: #777d93;
+    font-size: 14px;
+    line-height: 1.6;
+    min-height: 45px;
+}
+
+.teacher-count {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #f7f7ff;
+    padding: 12px;
+    border-radius: 10px;
+    color: #646a84;
+    font-size: 13px;
+    margin: 20px 0;
+}
+
+.teacher-count strong {
+    color: #5145cd;
+    font-size: 17px;
+}
+
+/* EXPLORE BUTTON */
+
+.view-btn {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #6659dc, #8b5cf6);
+    color: white;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.view-btn:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+}
+
+/* EMPTY MESSAGE */
+
+.no-skills {
+    text-align: center;
+    margin: 70px auto;
+    color: #626984;
+}
+
+.no-skills h2 {
+    color: #252858;
+}
+
+/* SUCCESS AND ERROR */
+
+.learn-message {
+    max-width: 650px;
+    margin: 15px auto;
+    padding: 13px 18px;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.success-message {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.error-message {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* TEACHER POPUP */
+
+.skill-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: #17173599;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 1000;
+    box-sizing: border-box;
+}
+
+.skill-modal {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    max-height: 85vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background: white;
+    border-radius: 22px;
+    padding: 30px;
+    box-sizing: border-box;
+    box-shadow: 0 20px 60px #0003;
+}
+
+.modal-close {
+    position: absolute;
+    right: 20px;
+    top: 15px;
+    border: none;
+    background: #f0efff;
+    color: #5145cd;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.skill-modal h2 {
+    color: #252858;
+    font-size: 27px;
+    margin: 20px 0 8px;
+    text-transform: capitalize;
+}
+
+.modal-subtitle {
+    color: #777d93;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+/* TEACHER LIST */
+
+.teacher-list {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    width: 100%;
+    min-width: 0;
+}
+
+/* TEACHER CARD */
+
+.teacher-card {
+    display: grid;
+    grid-template-columns: 45px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 14px;
+    padding: 15px;
+    border: 1px solid #e9eaf5;
+    border-radius: 14px;
+    background: #fcfcff;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+/* TEACHER AVATAR */
+
+.teacher-avatar {
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #e9e5ff;
+    color: #5145cd;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+/* TEACHER DETAILS */
+
+.teacher-info {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.teacher-info h3 {
+    color: #292d5d;
+    font-size: 15px;
+    margin: 0 0 5px;
+}
+
+.teacher-info p {
+    color: #777d93;
+    font-size: 12px;
+    margin: 0 0 4px;
+}
+
+.teacher-info small {
+    color: #858ba0;
+    font-size: 11px;
+}
+
+/* SMALL CONNECT BUTTON */
+
+.teacher-card .connect-btn {
+    display: inline-block;
+    width: fit-content !important;
+    min-width: 0 !important;
+    max-width: 85px;
+    padding: 6px 10px;
+    border: none;
+    border-radius: 7px;
+    background: linear-gradient(135deg, #6659dc, #8b5cf6);
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    justify-self: end;
+    flex: none;
+    box-sizing: border-box;
+}
+
+.teacher-card .connect-btn:hover {
+    opacity: 0.9;
+}
+
+.teacher-card .connect-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* CONNECTION STATE LABELS */
+
+.teacher-card .connected-label,
+.teacher-card .pending-label {
+    justify-self: end;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.teacher-card .connected-label {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.teacher-card .pending-label {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.teacher-card .request-btn {
+    background: #f0efff;
+    color: #5145cd;
+}
+
+/* OWN SKILL LABEL */
+
+.own-skill-label {
+    color: #5145cd;
+    background: #eeecff;
+    border-radius: 20px;
+    padding: 8px 10px;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+/* TABLET */
+
+@media (max-width: 950px) {
+    .skills-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .learn-page {
+        padding: 30px 5%;
+    }
+
+    .learn-header h1 {
+        font-size: 27px;
+    }
+
+    .skills-container {
+        grid-template-columns: 1fr;
+    }
+
+    .skill-modal {
+        padding: 23px 17px;
+    }
+
+    .teacher-card {
+        grid-template-columns: 40px minmax(0, 1fr) auto;
+        gap: 9px;
+        padding: 12px;
+    }
+
+    .teacher-avatar {
+        width: 40px;
+        height: 40px;
+    }
+
+    .teacher-card .connect-btn {
+        font-size: 10px;
+        padding: 6px 8px;
+        margin-left: 0;
+    }
+}

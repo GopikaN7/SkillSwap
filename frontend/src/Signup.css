@@ -1,0 +1,111 @@
+
+* {
+  box-sizing: border-box;
+}
+
+.signup-page {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #eee7ff, #d7caff);
+  font-family: Arial, sans-serif;
+  padding: 30px 15px;
+}
+
+.signup-box {
+  width: 100%;
+  max-width: 420px;
+  background: white;
+  padding: 38px;
+  border-radius: 18px;
+  box-shadow: 0 8px 30px rgba(80, 50, 150, 0.15);
+}
+
+.signup-box h1 {
+  text-align: center;
+  color: #7048e8;
+  margin-bottom: 20px;
+  font-size: 30px;
+}
+
+.signup-box h2 {
+  text-align: center;
+  color: #24134f;
+  margin-bottom: 10px;
+}
+
+.signup-box p {
+  text-align: center;
+  color: #777;
+  margin-bottom: 25px;
+  line-height: 1.5;
+}
+
+.signup-box label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+  color: #333;
+}
+
+.signup-box input {
+  width: 100%;
+  padding: 13px;
+  margin-bottom: 18px;
+  border: 1px solid #d5d0e5;
+  border-radius: 8px;
+  outline: none;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+.signup-box input:focus {
+  border-color: #7048e8;
+  box-shadow: 0 0 0 3px rgba(112, 72, 232, 0.12);
+}
+
+.signup-box button {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, #7048e8, #906df0);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.signup-box button:hover {
+  background: #5b35cf;
+  transform: translateY(-2px);
+}
+
+.login-text {
+  margin-top: 22px;
+  text-align: center;
+  color: #777;
+}
+
+.login-text a {
+  color: #7048e8;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.login-text a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+  .signup-box {
+    padding: 28px 22px;
+  }
+
+  .signup-box h1 {
+    font-size: 27px;
+  }
+}

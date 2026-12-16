@@ -1,0 +1,193 @@
+
+* {
+    box-sizing: border-box;
+}
+
+.verify-page {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #eee7ff, #d7caff);
+    font-family: Arial, sans-serif;
+    padding: 20px;
+}
+
+.verify-box {
+    width: 100%;
+    max-width: 430px;
+    background: white;
+    padding: 40px 35px;
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(80, 50, 150, 0.15);
+    text-align: center;
+}
+
+.verify-icon {
+    font-size: 42px;
+    line-height: 1;
+    margin-bottom: 12px;
+}
+
+.verify-box h1 {
+    color: #7048e8;
+    font-size: 30px;
+    margin: 0 0 10px;
+}
+
+.verify-box h2 {
+    color: #24134f;
+    font-size: 22px;
+    margin: 0 0 12px;
+}
+
+.verify-box > p {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0 0 10px;
+}
+
+.verify-email {
+    color: #24134f;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+    margin-bottom: 8px;
+}
+
+.verify-expiry {
+    color: #249653;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 22px;
+}
+
+.verify-expiry.expired {
+    color: #dc2626;
+}
+
+.verify-box form {
+    text-align: left;
+}
+
+.verify-box label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #333;
+}
+
+.verify-box input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #d5d0e5;
+    border-radius: 8px;
+    outline: none;
+    margin-bottom: 20px;
+    font-size: 22px;
+    text-align: center;
+    letter-spacing: 8px;
+    transition: 0.3s;
+}
+
+.verify-box input:focus {
+    border-color: #7048e8;
+    box-shadow: 0 0 0 3px rgba(112, 72, 232, 0.12);
+}
+
+.verify-box button[type="submit"] {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #7048e8, #906df0);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.verify-box button[type="submit"]:hover:not(:disabled) {
+    background: #5b35cf;
+    transform: translateY(-2px);
+}
+
+.verify-box button[type="submit"]:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.verify-error {
+    color: #dc2626;
+    background: #fee2e2;
+    padding: 10px;
+    border-radius: 7px;
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 0 0 16px;
+}
+
+.verify-success {
+    color: #166534;
+    background: #dcfce7;
+    padding: 10px;
+    border-radius: 7px;
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 0 0 16px;
+}
+
+.verify-resend {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 20px;
+    color: #777;
+    font-size: 13px;
+}
+
+.verify-resend button {
+    border: none;
+    background: none;
+    color: #7048e8;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 0;
+}
+
+.verify-resend button:hover:not(:disabled) {
+    text-decoration: underline;
+}
+
+.verify-resend button:disabled {
+    color: #a99dd6;
+    cursor: not-allowed;
+}
+
+.verify-back {
+    display: inline-block;
+    margin-top: 18px;
+    color: #7048e8;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.verify-back:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+    .verify-box {
+        padding: 30px 22px;
+    }
+
+    .verify-box h1 {
+        font-size: 26px;
+    }
+}
