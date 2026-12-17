@@ -32,18 +32,38 @@ const reportRoutes = require("./routes/reportRoutes");
 const app = express();
 const server = http.createServer(app);
 
+// CORS / SOCKET ORIGINS
+// Comma-separated list supported (e.g. "https://app.example.com,http://localhost:5173").
+// Defaults keep existing local development behavior unchanged.
+const allowedOrigins = (process.env.CLIENT_URL || "http://localhost:5173")
+    .split(",")
+    .map((origin) => origin.trim())
+    .filter(Boolean);
+
+const corsOptions = {
+    origin: (origin, callback) => {
+        // Allow non-browser requests (no Origin header) such as health checks/curl.
+        if (!origin) return callback(null, true);
+        if (allowedOrigins.includes(origin)) return callback(null, true);
+        return callback(new Error("Not allowed by CORS"));
+    },
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
+    credentials: true
+};
+
 // SOCKET.IO
 const io = new Server(server, {
     cors: {
-        origin: "http://localhost:5173",
-        methods: ["GET", "POST", "PUT", "PATCH", "DELETE"]
+        origin: allowedOrigins,
+        methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
+        credentials: true
     }
 });
 
 app.set("io", io);
 
 // MIDDLEWARE
-app.use(cors());
+app.use(cors(corsOptions));
 app.use(express.json());
 
 // ACCESS UPLOADED FILES
