@@ -1,9 +1,10 @@
-
+﻿
+import { API_URL } from "../config.js";
 import React, { useEffect, useState } from "react";
 import "./Exchanges.css";
 import { useNavigate } from "react-router-dom";
 
-const API = "http://localhost:5000/api";
+const API = API_URL;
 
 function Exchanges() {
   const navigate = useNavigate();
@@ -507,7 +508,7 @@ function Exchanges() {
         onClick={() => handleChat(personId)}
         disabled={!personId}
       >
-        💬 Chat Now
+        ðŸ’¬ Chat Now
 
         {count > 0 && (
           <span className="unread-badge">
@@ -533,16 +534,16 @@ function Exchanges() {
       <div className="exchange-review-section">
 
         <div className="review-heading">
-          <span>⭐</span>
+          <span>â­</span>
           <h3>Rate Your Learning Experience</h3>
         </div>
 
         {myReview ? (
           <div className="review-submitted">
-            <h4>✓ Feedback Submitted</h4>
+            <h4>âœ“ Feedback Submitted</h4>
 
             <p>
-              Your rating: {"⭐".repeat(myReview.rating)}
+              Your rating: {"â­".repeat(myReview.rating)}
             </p>
 
             {myReview.feedback && (
@@ -577,7 +578,7 @@ function Exchanges() {
                   }
                   aria-label={`Rate ${star} stars`}
                 >
-                  ★
+                  â˜…
                 </button>
               ))}
             </div>
@@ -636,7 +637,7 @@ function Exchanges() {
                   </strong>
 
                   <span>
-                    {"⭐".repeat(review.rating)}
+                    {"â­".repeat(review.rating)}
                   </span>
                 </div>
 
@@ -669,7 +670,7 @@ function Exchanges() {
 
         {totalUnread > 0 && (
           <div className="unread-summary">
-            💬 You have {totalUnread} unread message
+            ðŸ’¬ You have {totalUnread} unread message
             {totalUnread !== 1 ? "s" : ""}
           </div>
         )}
@@ -681,7 +682,7 @@ function Exchanges() {
           {message}
 
           <button onClick={() => setMessage("")}>
-            ×
+            Ã—
           </button>
         </div>
       )}
@@ -919,7 +920,7 @@ function Exchanges() {
                       {item.status === "completed" && (
                         <>
                           <p className="exchange-completed-text">
-                            ✓ Both students confirmed. Exchange completed!
+                            âœ“ Both students confirmed. Exchange completed!
                           </p>
 
                           {renderReviewSection(
@@ -967,7 +968,7 @@ function Exchanges() {
                 <button
                   onClick={() => navigate("/find-people")}
                 >
-                  Find People →
+                  Find People â†’
                 </button>
 
               </div>
@@ -1024,7 +1025,7 @@ function Exchanges() {
                         </div>
 
                         <span className="accepted-badge">
-                          ✓ Connected
+                          âœ“ Connected
                         </span>
 
                       </div>
@@ -1039,7 +1040,7 @@ function Exchanges() {
                       <div className="exchange-skill-group">
 
                         <h4>
-                          💡 Skills They Can Teach
+                          ðŸ’¡ Skills They Can Teach
                         </h4>
 
                         <div className="exchange-skill-tags teach-tags">
@@ -1064,7 +1065,7 @@ function Exchanges() {
                       <div className="exchange-skill-group">
 
                         <h4>
-                          📚 Skills They Want to Learn
+                          ðŸ“š Skills They Want to Learn
                         </h4>
 
                         <div className="exchange-skill-tags learn-tags">
@@ -1224,3 +1225,5 @@ function Exchanges() {
 }
 
 export default Exchanges;
+
+

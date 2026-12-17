@@ -1,9 +1,10 @@
-
+﻿
+import { API_URL } from "../config.js";
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./NotificationBell.css";
 
-const API = "http://localhost:5000/api";
+const API = API_URL;
 
 function NotificationBell() {
   const navigate = useNavigate();
@@ -118,7 +119,7 @@ function NotificationBell() {
         onClick={() => setIsOpen(!isOpen)}
         aria-label="Notifications"
       >
-        🔔
+        ðŸ””
 
         {unreadCount > 0 && (
           <span className="notification-count">
@@ -155,8 +156,8 @@ function NotificationBell() {
                 >
                   <div className="notification-icon">
                     {notification.type.includes("exchange")
-                      ? "🔄"
-                      : "👥"}
+                      ? "ðŸ”„"
+                      : "ðŸ‘¥"}
                   </div>
 
                   <div className="notification-content">
@@ -189,3 +190,5 @@ function NotificationBell() {
 }
 
 export default NotificationBell;
+
+

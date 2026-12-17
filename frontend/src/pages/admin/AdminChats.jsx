@@ -1,5 +1,6 @@
 ﻿import React, { useEffect, useState } from "react";
 import { adminFetch } from "./adminApi";
+import { SERVER_URL } from "../../config.js";
 
 function formatDate(d) {
   if (!d) return "—";
@@ -202,7 +203,7 @@ export default function AdminChats() {
                         {m.messageType === "text" ? (m.message || <span className="muted">[empty]</span>) : (
                           <span>
                             [{m.messageType}] {m.fileName || "Attachment"}{" "}
-                            {m.fileUrl ? <a href={`http://localhost:5000${m.fileUrl}`} target="_blank" rel="noreferrer">Open file</a> : null}
+                            {m.fileUrl ? <a href={`${SERVER_URL}${m.fileUrl}`} target="_blank" rel="noreferrer">Open file</a> : null}
                             {m.message ? <div style={{ marginTop: 6 }}>{m.message}</div> : null}
                           </span>
                         )}
@@ -218,3 +219,5 @@ export default function AdminChats() {
     </div>
   );
 }
+
+

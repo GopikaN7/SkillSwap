@@ -1,4 +1,5 @@
-
+﻿
+import { API_URL } from "../config.js";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import "./ForgotPassword.css";
@@ -24,7 +25,7 @@ function ForgotPassword() {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/auth/forgot-password",
+        `${API_URL}/auth/forgot-password`,
         {
           method: "POST",
           headers: {
@@ -80,7 +81,7 @@ function ForgotPassword() {
     <div className="forgot-page">
       <div className="forgot-box">
 
-        <div className="forgot-icon">🔐</div>
+        <div className="forgot-icon">ðŸ”</div>
 
         <h1>SkillSwap</h1>
         <h2>Forgot Password?</h2>
@@ -115,7 +116,7 @@ function ForgotPassword() {
         </form>
 
         <Link to="/login" className="back-login">
-          ← Back to Login
+          â† Back to Login
         </Link>
 
       </div>
@@ -124,3 +125,5 @@ function ForgotPassword() {
 }
 
 export default ForgotPassword;
+
+

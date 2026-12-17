@@ -1,4 +1,5 @@
-
+﻿
+import { API_URL } from "../config.js";
 import { useEffect, useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import "./VerifyOTP.css";
@@ -85,7 +86,7 @@ function VerifyOTP() {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/auth/verify-otp",
+        `${API_URL}/auth/verify-otp`,
         {
           method: "POST",
           headers: {
@@ -132,7 +133,7 @@ function VerifyOTP() {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/auth/forgot-password",
+        `${API_URL}/auth/forgot-password`,
         {
           method: "POST",
           headers: {
@@ -198,7 +199,7 @@ function VerifyOTP() {
     <div className="verify-page">
       <div className="verify-box">
 
-        <div className="verify-icon">📩</div>
+        <div className="verify-icon">ðŸ“©</div>
 
         <h1>SkillSwap</h1>
         <h2>Verify OTP</h2>
@@ -271,7 +272,7 @@ function VerifyOTP() {
         </div>
 
         <Link to="/forgot-password" className="verify-back">
-          ← Change Email
+          â† Change Email
         </Link>
 
       </div>
@@ -280,3 +281,5 @@ function VerifyOTP() {
 }
 
 export default VerifyOTP;
+
+

@@ -1,4 +1,5 @@
-
+﻿
+import { API_URL } from "../config.js";
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./ReceivedRequests.css";
@@ -36,7 +37,7 @@ function ReceivedRequests() {
   // FETCH PENDING REQUESTS
   const fetchRequests = async () => {
     const response = await fetch(
-      "http://localhost:5000/api/connections/received",
+      `${API_URL}/connections/received`,
       {
         headers: {
           Authorization: `Bearer ${token}`
@@ -61,7 +62,7 @@ function ReceivedRequests() {
   // FETCH ACCEPTED CONNECTIONS
   const fetchAcceptedConnections = async () => {
     const response = await fetch(
-      "http://localhost:5000/api/connections/accepted",
+      `${API_URL}/connections/accepted`,
       {
         headers: {
           Authorization: `Bearer ${token}`
@@ -123,7 +124,7 @@ function ReceivedRequests() {
       setError("");
 
       const response = await fetch(
-        `http://localhost:5000/api/connections/${requestId}`,
+        `${API_URL}/connections/${requestId}`,
         {
           method: "PUT",
           headers: {
@@ -176,7 +177,7 @@ function ReceivedRequests() {
       setError("");
 
       const response = await fetch(
-        `http://localhost:5000/api/connections/${connectionId}`,
+        `${API_URL}/connections/${connectionId}`,
         {
           method: "DELETE",
           headers: {
@@ -220,13 +221,13 @@ function ReceivedRequests() {
         <h2>SkillSwap.</h2>
 
         <button onClick={() => navigate("/dashboard")}>
-          ← Dashboard
+          â† Dashboard
         </button>
       </header>
 
       <section className="received-banner">
         <span>YOUR COMMUNITY</span>
-        <h1>Connection Requests 👥</h1>
+        <h1>Connection Requests ðŸ‘¥</h1>
         <p>Manage your skill-learning connections.</p>
       </section>
 
@@ -344,7 +345,7 @@ function ReceivedRequests() {
             <section className="connection-section accepted-section">
 
               <div className="received-title">
-                <h2>My Accepted Connections 💜</h2>
+                <h2>My Accepted Connections ðŸ’œ</h2>
                 <span>{acceptedConnections.length} Connected</span>
               </div>
 
@@ -393,7 +394,7 @@ function ReceivedRequests() {
                           )}
 
                           <span className="accepted-label">
-                            ✓ Connected
+                            âœ“ Connected
                           </span>
                         </div>
 
@@ -405,7 +406,7 @@ function ReceivedRequests() {
                               navigate(`/chat/${person._id}`)
                             }
                           >
-                            💬 Chat Now
+                            ðŸ’¬ Chat Now
                           </button>
 
                           <button
@@ -442,3 +443,5 @@ function ReceivedRequests() {
 }
 
 export default ReceivedRequests;
+
+

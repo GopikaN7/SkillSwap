@@ -1,5 +1,5 @@
-﻿
-import { useState } from "react";
+﻿import { useState } from "react";
+import { API_URL } from "./config.js";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import "./Login.css";
 
@@ -23,7 +23,7 @@ function Login() {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/auth/login",
+        `${API_URL}/auth/login`,
         {
           method: "POST",
           headers: {
@@ -56,7 +56,7 @@ function Login() {
       }
 
       const verifyResponse = await fetch(
-        "http://localhost:5000/api/auth/me",
+        `${API_URL}/auth/me`,
         {
           method: "GET",
           headers: {
@@ -155,3 +155,6 @@ function Login() {
 }
 
 export default Login;
+
+
+

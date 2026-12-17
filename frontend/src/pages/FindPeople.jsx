@@ -1,4 +1,5 @@
-
+﻿
+import { API_URL } from "../config.js";
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import "./FindPeople.css";
@@ -27,7 +28,7 @@ function FindPeople() {
       setError("");
 
       const response = await fetch(
-        "http://localhost:5000/api/users",
+        `${API_URL}/users`,
         {
           headers: {
             Authorization: `Bearer ${token}`
@@ -107,7 +108,7 @@ function FindPeople() {
       setRequestMessage("");
 
       const response = await fetch(
-        "http://localhost:5000/api/connections/send",
+        `${API_URL}/connections/send`,
         {
           method: "POST",
           headers: {
@@ -157,7 +158,7 @@ function FindPeople() {
         <h2>SkillSwap.</h2>
 
         <button onClick={() => navigate("/dashboard")}>
-          ← Dashboard
+          â† Dashboard
         </button>
       </header>
 
@@ -165,7 +166,7 @@ function FindPeople() {
       <section className="people-banner">
         <span>SKILLSWAP COMMUNITY</span>
 
-        <h1>Find Your Learning Partners 👥</h1>
+        <h1>Find Your Learning Partners ðŸ‘¥</h1>
 
         <p>
           Discover registered students, share knowledge and grow together.
@@ -174,7 +175,7 @@ function FindPeople() {
 
       {/* SEARCH */}
       <div className="people-search">
-        <span>🔍</span>
+        <span>ðŸ”</span>
 
         <input
           type="text"
@@ -227,16 +228,16 @@ function FindPeople() {
               ? person.fullName.charAt(0).toUpperCase()
               : "U";
 
-            let buttonText = "Connect →";
+            let buttonText = "Connect â†’";
             let buttonClass = "";
             let disabled = false;
 
             if (status === "sent") {
-              buttonText = "Request Sent ✓";
+              buttonText = "Request Sent âœ“";
               buttonClass = "request-sent";
               disabled = true;
             } else if (status === "accepted") {
-              buttonText = "Already Connected ✓";
+              buttonText = "Already Connected âœ“";
               buttonClass = "request-sent";
               disabled = true;
             } else if (status === "received") {
@@ -339,3 +340,5 @@ function FindPeople() {
 }
 
 export default FindPeople;
+
+

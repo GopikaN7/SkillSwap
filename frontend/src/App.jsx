@@ -1,4 +1,5 @@
 ﻿import React, { useState, useEffect } from "react";
+import { API_URL } from "./config.js";
 
 import {
   BrowserRouter,
@@ -59,7 +60,7 @@ function ProtectedRoute() {
 
       try {
         const response = await fetch(
-          "http://localhost:5000/api/auth/me",
+          `${API_URL}/auth/me`,
           {
             method: "GET",
             headers: {
@@ -210,3 +211,6 @@ function App() {
 }
 
 export default App;
+
+
+

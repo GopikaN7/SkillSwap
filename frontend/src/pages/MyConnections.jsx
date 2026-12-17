@@ -1,4 +1,5 @@
-
+﻿
+import { API_URL } from "../config.js";
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./MyConnections.css";
@@ -21,7 +22,7 @@ function MyConnections() {
                 }
 
                 const response = await fetch(
-                    "http://localhost:5000/api/connections/accepted",
+                    `${API_URL}/connections/accepted`,
                     {
                         headers: {
                             Authorization: `Bearer ${token}`
@@ -65,13 +66,13 @@ function MyConnections() {
                 <h2>SkillSwap.</h2>
 
                 <button onClick={() => navigate("/dashboard")}>
-                    ← Dashboard
+                    â† Dashboard
                 </button>
             </header>
 
             <section className="connections-banner">
                 <span>YOUR LEARNING NETWORK</span>
-                <h1>My Connections 🤝</h1>
+                <h1>My Connections ðŸ¤</h1>
                 <p>Connect, communicate and learn together.</p>
             </section>
 
@@ -134,14 +135,14 @@ function MyConnections() {
                                     )}
 
                                     <span className="connected-label">
-                                        ✓ Connected
+                                        âœ“ Connected
                                     </span>
 
                                     <button
                                         className="chat-now-btn"
                                         onClick={() => navigate(`/chat/${person._id}`)}
                                     >
-                                        Chat Now →
+                                        Chat Now â†’
                                     </button>
                                 </article>
                             );
@@ -156,3 +157,5 @@ function MyConnections() {
 }
 
 export default MyConnections;
+
+

@@ -1,4 +1,5 @@
-
+﻿
+import { API_URL } from "../config.js";
 import React, { useEffect, useState } from "react";
 import "./Dashboard.css";
 import { useNavigate } from "react-router-dom";
@@ -38,10 +39,10 @@ function Dashboard() {
         setError("");
 
         const results = await Promise.allSettled([
-          fetch("http://localhost:5000/api/skills/my-skills", { headers }),
-          fetch("http://localhost:5000/api/skills", { headers }),
-          fetch("http://localhost:5000/api/connections/accepted", { headers }),
-          fetch("http://localhost:5000/api/exchanges", { headers })
+          fetch(`${API_URL}/skills/my-skills`, { headers }),
+          fetch(`${API_URL}/skills`, { headers }),
+          fetch(`${API_URL}/connections/accepted`, { headers }),
+          fetch(`${API_URL}/exchanges`, { headers })
         ]);
 
         const readResponse = async (result, key) => {
@@ -169,12 +170,12 @@ function Dashboard() {
             </p>
 
             <button onClick={() => navigate("/learn-skills")}>
-              Explore Skills →
+              Explore Skills â†’
             </button>
           </div>
 
-          <div className="welcome-icon">🚀</div>
-          <div className="welcome-decoration">✦</div>
+          <div className="welcome-icon">ðŸš€</div>
+          <div className="welcome-decoration">âœ¦</div>
         </section>
 
         {/* ERROR */}
@@ -204,49 +205,49 @@ function Dashboard() {
 
             <div className="stat-card stat-purple">
               <div className="stat-top">
-                <span className="stat-icon">📚</span>
+                <span className="stat-icon">ðŸ“š</span>
                 <span className="stat-caption">MY SKILLS</span>
               </div>
-              <h2>{loading ? "—" : mySkills.length}</h2>
+              <h2>{loading ? "â€”" : mySkills.length}</h2>
               <p>Skills you are sharing</p>
               <button onClick={() => navigate("/profile")}>
-                Manage skills →
+                Manage skills â†’
               </button>
             </div>
 
             <div className="stat-card stat-orange">
               <div className="stat-top">
-                <span className="stat-icon">👥</span>
+                <span className="stat-icon">ðŸ‘¥</span>
                 <span className="stat-caption">CONNECTIONS</span>
               </div>
-              <h2>{loading ? "—" : connections.length}</h2>
+              <h2>{loading ? "â€”" : connections.length}</h2>
               <p>Students connected with you</p>
               <button onClick={() => navigate("/find-people")}>
-                Find people →
+                Find people â†’
               </button>
             </div>
 
             <div className="stat-card stat-pink">
               <div className="stat-top">
-                <span className="stat-icon">🔄</span>
+                <span className="stat-icon">ðŸ”„</span>
                 <span className="stat-caption">TOTAL EXCHANGES</span>
               </div>
-              <h2>{loading ? "—" : exchanges.length}</h2>
+              <h2>{loading ? "â€”" : exchanges.length}</h2>
               <p>All your exchange requests</p>
               <button onClick={() => navigate("/exchanges")}>
-                View exchanges →
+                View exchanges â†’
               </button>
             </div>
 
             <div className="stat-card stat-green">
               <div className="stat-top">
-                <span className="stat-icon">🏆</span>
+                <span className="stat-icon">ðŸ†</span>
                 <span className="stat-caption">COMPLETED</span>
               </div>
-              <h2>{loading ? "—" : completedExchanges.length}</h2>
+              <h2>{loading ? "â€”" : completedExchanges.length}</h2>
               <p>Successfully completed</p>
               <button onClick={() => navigate("/exchanges")}>
-                View progress →
+                View progress â†’
               </button>
             </div>
 
@@ -259,7 +260,7 @@ function Dashboard() {
           <div className="progress-item">
             <span className="progress-dot active-dot"></span>
             <div>
-              <strong>{loading ? "—" : activeExchanges.length}</strong>
+              <strong>{loading ? "â€”" : activeExchanges.length}</strong>
               <p>Active exchanges</p>
             </div>
           </div>
@@ -269,7 +270,7 @@ function Dashboard() {
           <div className="progress-item">
             <span className="progress-dot pending-dot"></span>
             <div>
-              <strong>{loading ? "—" : pendingExchanges.length}</strong>
+              <strong>{loading ? "â€”" : pendingExchanges.length}</strong>
               <p>Pending requests</p>
             </div>
           </div>
@@ -279,7 +280,7 @@ function Dashboard() {
           <div className="progress-item">
             <span className="progress-dot completed-dot"></span>
             <div>
-              <strong>{loading ? "—" : completedExchanges.length}</strong>
+              <strong>{loading ? "â€”" : completedExchanges.length}</strong>
               <p>Completed exchanges</p>
             </div>
           </div>
@@ -295,7 +296,7 @@ function Dashboard() {
           </p>
 
           <div className="search-box">
-            <span>🔍</span>
+            <span>ðŸ”</span>
 
             <input
               type="text"
@@ -310,7 +311,7 @@ function Dashboard() {
                 onClick={() => setSearch("")}
                 aria-label="Clear search"
               >
-                ✕
+                âœ•
               </button>
             )}
           </div>
@@ -325,7 +326,7 @@ function Dashboard() {
                     className="dashboard-search-item"
                     onClick={() => navigate("/learn-skills")}
                   >
-                    <span>💡 {skill.name}</span>
+                    <span>ðŸ’¡ {skill.name}</span>
                     <small>
                       {skill.user?.fullName || "SkillSwap student"}
                     </small>
@@ -355,46 +356,46 @@ function Dashboard() {
           <div className="card-container">
 
             <div className="skill-card purple">
-              <div className="card-icon">📚</div>
+              <div className="card-icon">ðŸ“š</div>
               <h3>Learn Skills</h3>
               <p className="card-description purple-text">
                 Discover new skills and learn from fellow students.
               </p>
               <button onClick={() => navigate("/learn-skills")}>
-                Explore →
+                Explore â†’
               </button>
             </div>
 
             <div className="skill-card orange">
-              <div className="card-icon">👥</div>
+              <div className="card-icon">ðŸ‘¥</div>
               <h3>Find People</h3>
               <p className="card-description orange-text">
                 Connect with students who have skills you want to learn.
               </p>
               <button onClick={() => navigate("/find-people")}>
-                Find People →
+                Find People â†’
               </button>
             </div>
 
             <div className="skill-card pink">
-              <div className="card-icon">🔄</div>
+              <div className="card-icon">ðŸ”„</div>
               <h3>My Exchanges</h3>
               <p className="card-description pink-text">
                 Follow your learning exchanges and track your progress.
               </p>
               <button onClick={() => navigate("/exchanges")}>
-                View Exchanges →
+                View Exchanges â†’
               </button>
             </div>
 
             <div className="skill-card purple">
-              <div className="card-icon">📩</div>
+              <div className="card-icon">ðŸ“©</div>
               <h3>Received Requests</h3>
               <p className="card-description purple-text">
                 Check students who want to connect with you.
               </p>
               <button onClick={() => navigate("/received-requests")}>
-                View Requests →
+                View Requests â†’
               </button>
             </div>
 
@@ -419,7 +420,7 @@ function Dashboard() {
               className="view-all-btn"
               onClick={() => navigate("/exchanges")}
             >
-              View all →
+              View all â†’
             </button>
           </div>
 
@@ -429,7 +430,7 @@ function Dashboard() {
             </div>
           ) : exchanges.length === 0 ? (
             <div className="empty-state">
-              <span>🌱</span>
+              <span>ðŸŒ±</span>
               <h3>Your learning journey starts here!</h3>
 
               <p>
@@ -438,7 +439,7 @@ function Dashboard() {
               </p>
 
               <button onClick={() => navigate("/find-people")}>
-                Find Students →
+                Find Students â†’
               </button>
             </div>
           ) : (
@@ -448,14 +449,14 @@ function Dashboard() {
                 <div className="recent-exchange" key={exchange._id}>
 
                   <div className="recent-exchange-icon">
-                    🤝
+                    ðŸ¤
                   </div>
 
                   <div className="recent-exchange-info">
                     <strong>{getOtherPerson(exchange)}</strong>
 
                     <p>
-                      {exchange.teachSkill} ↔ {exchange.learnSkill}
+                      {exchange.teachSkill} â†” {exchange.learnSkill}
                     </p>
                   </div>
 
@@ -474,7 +475,7 @@ function Dashboard() {
         </section>
 
         <footer>
-          Made for learners, built for sharing ❤️
+          Made for learners, built for sharing â¤ï¸
         </footer>
 
       </main>
@@ -483,3 +484,5 @@ function Dashboard() {
 }
 
 export default Dashboard;
+
+

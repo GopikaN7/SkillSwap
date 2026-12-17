@@ -1,9 +1,10 @@
-
+﻿
+import { API_URL } from "../config.js";
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./LearningPlans.css";
 
-const API = "http://localhost:5000/api";
+const API = API_URL;
 
 function LearningPlans() {
   const navigate = useNavigate();
@@ -310,7 +311,7 @@ function LearningPlans() {
       {message && (
         <div className="learning-message">
           {message}
-          <button onClick={() => setMessage("")}>×</button>
+          <button onClick={() => setMessage("")}>Ã—</button>
         </div>
       )}
 
@@ -369,7 +370,7 @@ function LearningPlans() {
 
                       {existingPlan ? (
                         <div className="plan-exists">
-                          <span>✓</span>
+                          <span>âœ“</span>
                           Learning plan already created
                         </div>
                       ) : (
@@ -481,8 +482,8 @@ function LearningPlans() {
                           key={exchange._id}
                           value={exchange._id}
                         >
-                          {person?.fullName || "SkillSwap Member"} ·{" "}
-                          {exchange.teachSkill} ↔ {exchange.learnSkill}
+                          {person?.fullName || "SkillSwap Member"} Â·{" "}
+                          {exchange.teachSkill} â†” {exchange.learnSkill}
                         </option>
                       );
                     })}
@@ -533,7 +534,7 @@ function LearningPlans() {
                               : "plan-status active"
                           }
                         >
-                          {isCompleted ? "✓ Completed" : "Pending"}
+                          {isCompleted ? "âœ“ Completed" : "Pending"}
                         </span>
                       </div>
 
@@ -541,13 +542,13 @@ function LearningPlans() {
                         {plan.exchange?.teachSkill && (
                           <p>
                             <strong>Exchange:</strong>{" "}
-                            {plan.exchange.teachSkill} ↔{" "}
+                            {plan.exchange.teachSkill} â†”{" "}
                             {plan.exchange.learnSkill}
                           </p>
                         )}
 
                         <p className="plan-session">
-                          <strong>📅 Session:</strong>{" "}
+                          <strong>ðŸ“… Session:</strong>{" "}
                           {formatSession(
                             plan.sessionDate,
                             plan.sessionTime
@@ -565,7 +566,7 @@ function LearningPlans() {
                       <p className="progress-caption">
                         {plan.topics.filter((topic) => topic.completed).length}
                         {" "}of {plan.topics.length} topics completed
-                        {" · "}
+                        {" Â· "}
                         <span className="progress-number-inline">
                           {progress}%
                         </span>
@@ -603,7 +604,7 @@ function LearningPlans() {
 
                       {isCompleted ? (
                         <div className="plan-completed">
-                          🎉 Learning plan completed!
+                          ðŸŽ‰ Learning plan completed!
                         </div>
                       ) : progress === 100 ? (
                         <p className="plan-hint">
@@ -618,7 +619,7 @@ function LearningPlans() {
                           className="plan-chat-button"
                           onClick={() => openPlanChat(plan)}
                         >
-                          💬 Chat about this plan
+                          ðŸ’¬ Chat about this plan
                         </button>
 
                         {isCompleted ? (
@@ -664,3 +665,5 @@ function LearningPlans() {
 }
 
 export default LearningPlans;
+
+

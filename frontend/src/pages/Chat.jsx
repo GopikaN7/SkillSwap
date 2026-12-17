@@ -1,11 +1,9 @@
-
+﻿
 import React, { useState, useEffect, useRef } from "react";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { io } from "socket.io-client";
+import { API_URL, SOCKET_URL, SERVER_URL } from "../config.js";
 import "./Chat.css";
-
-const API_URL = "http://localhost:5000";
-const SOCKET_URL = "http://localhost:5000";
 
 function Chat() {
     const { userId } = useParams();
@@ -145,13 +143,13 @@ function Chat() {
             return fileUrl;
         }
 
-        return `${API_URL}${fileUrl}`;
+        return `${SERVER_URL}${fileUrl}`;
     };
 
     // FETCH PARTNER DETAILS
     const fetchPartner = async () => {
         try {
-            const response = await fetch(`${API_URL}/api/users`, {
+            const response = await fetch(`${API_URL}/users`, {
                 headers: {
                     Authorization: `Bearer ${token}`
                 }
@@ -183,7 +181,7 @@ function Chat() {
 
         try {
             const response = await fetch(
-                `${API_URL}/api/learning-plans/${planId}`,
+                `${API_URL}/learning-plans/${planId}`,
                 {
                     headers: {
                         Authorization: `Bearer ${token}`
@@ -238,7 +236,7 @@ function Chat() {
                 : "";
 
             const response = await fetch(
-                `${API_URL}/api/messages/${userId}${planQuery}`,
+                `${API_URL}/messages/${userId}${planQuery}`,
                 {
                     headers: {
                         Authorization: `Bearer ${token}`
@@ -273,7 +271,7 @@ function Chat() {
     const fetchSessions = async () => {
         try {
             const response = await fetch(
-                `${API_URL}/api/learning-sessions/with/${userId}`,
+                `${API_URL}/learning-sessions/with/${userId}`,
                 {
                     headers: {
                         Authorization: `Bearer ${token}`
@@ -529,7 +527,7 @@ function Chat() {
             }
 
             const response = await fetch(
-                `${API_URL}/api/messages/${userId}`,
+                `${API_URL}/messages/${userId}`,
                 {
                     method: "POST",
                     headers: {
@@ -635,7 +633,7 @@ function Chat() {
             };
 
             const response = await fetch(
-                `${API_URL}/api/learning-sessions/with/${userId}`,
+                `${API_URL}/learning-sessions/with/${userId}`,
                 {
                     method: "POST",
                     headers: {
@@ -685,7 +683,7 @@ function Chat() {
             setSessionError("");
 
             const response = await fetch(
-                `${API_URL}/api/learning-sessions/${sessionId}/respond`,
+                `${API_URL}/learning-sessions/${sessionId}/respond`,
                 {
                     method: "PATCH",
                     headers: {
@@ -738,7 +736,7 @@ function Chat() {
                         className="back-btn"
                         onClick={() => navigate(-1)}
                     >
-                        ←
+                        â†
                     </button>
 
                     <div className="partner-avatar">
@@ -790,10 +788,10 @@ function Chat() {
 
                             {plan && (
                                 <p>
-                                    {plan.exchange?.teachSkill} ↔{" "}
+                                    {plan.exchange?.teachSkill} â†”{" "}
                                     {plan.exchange?.learnSkill}
                                     {plan.sessionDate
-                                        ? ` · Session ${plan.sessionDate}${
+                                        ? ` Â· Session ${plan.sessionDate}${
                                               plan.sessionTime
                                                   ? ` at ${plan.sessionTime}`
                                                   : ""
@@ -829,7 +827,7 @@ function Chat() {
                             className="learning-option-card"
                             onClick={openMaterialUpload}
                         >
-                            <div className="learning-option-icon">📚</div>
+                            <div className="learning-option-icon">ðŸ“š</div>
 
                             <div className="learning-option-details">
                                 <h4>Share Materials</h4>
@@ -846,7 +844,7 @@ function Chat() {
                                 setActiveLearningOption("meet");
                             }}
                         >
-                            <div className="learning-option-icon">🤝</div>
+                            <div className="learning-option-icon">ðŸ¤</div>
 
                             <div className="learning-option-details">
                                 <h4>Meet & Learn</h4>
@@ -863,7 +861,7 @@ function Chat() {
                                 setActiveLearningOption("online");
                             }}
                         >
-                            <div className="learning-option-icon">📅</div>
+                            <div className="learning-option-icon">ðŸ“…</div>
 
                             <div className="learning-option-details">
                                 <h4>Online Schedule</h4>
@@ -885,11 +883,11 @@ function Chat() {
                                 className="learning-modal-close"
                                 onClick={closeLearningForm}
                             >
-                                ✕
+                                âœ•
                             </button>
 
                             <div className="learning-modal-icon">
-                                {activeLearningOption === "meet" ? "🤝" : "📅"}
+                                {activeLearningOption === "meet" ? "ðŸ¤" : "ðŸ“…"}
                             </div>
 
                             <h2>
@@ -1010,7 +1008,7 @@ function Chat() {
                     {sessions.length > 0 && (
                         <div className="session-requests-list">
 
-                            <h3>📅 Learning Session Requests</h3>
+                            <h3>ðŸ“… Learning Session Requests</h3>
 
                             {sessions.map((session) => {
 
@@ -1029,8 +1027,8 @@ function Chat() {
                                         <div className="session-request-header">
                                             <strong>
                                                 {session.sessionType === "in_person"
-                                                    ? "🤝 Meet & Learn"
-                                                    : "💻 Online Session"}
+                                                    ? "ðŸ¤ Meet & Learn"
+                                                    : "ðŸ’» Online Session"}
                                             </strong>
 
                                             <span className={`session-status ${session.status}`}>
@@ -1089,7 +1087,7 @@ function Chat() {
                                                 >
                                                     {respondingSession === session._id
                                                         ? "Please wait..."
-                                                        : "✓ Accept"}
+                                                        : "âœ“ Accept"}
                                                 </button>
 
                                                 <button
@@ -1102,7 +1100,7 @@ function Chat() {
                                                     }
                                                     disabled={respondingSession === session._id}
                                                 >
-                                                    ✕ Reject
+                                                    âœ• Reject
                                                 </button>
 
                                             </div>
@@ -1110,7 +1108,7 @@ function Chat() {
 
                                         {isRequester && session.status === "pending" && (
                                             <p className="session-waiting-text">
-                                                ⏳ Waiting for the other student to respond.
+                                                â³ Waiting for the other student to respond.
                                             </p>
                                         )}
 
@@ -1140,7 +1138,7 @@ function Chat() {
                     ) : messages.length === 0 ? (
 
                         <div className="chat-empty">
-                            <div className="empty-icon">💬</div>
+                            <div className="empty-icon">ðŸ’¬</div>
 
                             <h3>Start Your Conversation!</h3>
 
@@ -1205,7 +1203,7 @@ function Chat() {
                                                     rel="noopener noreferrer"
                                                     className="chat-file-card"
                                                 >
-                                                    <span className="chat-file-icon">📄</span>
+                                                    <span className="chat-file-icon">ðŸ“„</span>
 
                                                     <span className="chat-file-details">
                                                         <strong>
@@ -1217,7 +1215,7 @@ function Chat() {
                                                         </small>
                                                     </span>
 
-                                                    <span className="chat-download-icon">⬇</span>
+                                                    <span className="chat-download-icon">â¬‡</span>
                                                 </a>
                                             )}
 
@@ -1229,7 +1227,7 @@ function Chat() {
                                                     <span
                                                         className={`message-tick ${message.isRead ? "seen" : ""}`}
                                                     >
-                                                        {message.isRead ? "✓✓" : "✓"}
+                                                        {message.isRead ? "âœ“âœ“" : "âœ“"}
                                                     </span>
                                                 )}
 
@@ -1292,7 +1290,7 @@ function Chat() {
                                 className="attachment-preview-image"
                             />
                         ) : (
-                            <div className="attachment-preview-file">📄</div>
+                            <div className="attachment-preview-file">ðŸ“„</div>
                         )}
 
                         <div className="attachment-preview-details">
@@ -1305,7 +1303,7 @@ function Chat() {
                             className="remove-attachment-btn"
                             onClick={removeSelectedFile}
                         >
-                            ✕
+                            âœ•
                         </button>
 
                     </div>
@@ -1332,7 +1330,7 @@ function Chat() {
                         title="Attach image or document"
                         disabled={sending}
                     >
-                        📎
+                        ðŸ“Ž
                     </button>
 
                     <input
@@ -1353,7 +1351,7 @@ function Chat() {
                 </form>
 
                 <p className="chat-footer">
-                    Connect • Share • Learn with SkillSwap
+                    Connect â€¢ Share â€¢ Learn with SkillSwap
                 </p>
 
             </div>
@@ -1363,3 +1361,5 @@ function Chat() {
 }
 
 export default Chat;
+
+

@@ -1,4 +1,5 @@
-
+﻿
+import { API_URL } from "../config.js";
 import { useEffect, useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import "./ResetPassword.css";
@@ -76,7 +77,7 @@ function ResetPassword() {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/auth/reset-password",
+        `${API_URL}/auth/reset-password`,
         {
           method: "POST",
           headers: {
@@ -134,7 +135,7 @@ function ResetPassword() {
     <div className="reset-page">
       <div className="reset-box">
 
-        <div className="reset-icon">🔐</div>
+        <div className="reset-icon">ðŸ”</div>
 
         <h1>SkillSwap</h1>
         <h2>Create New Password</h2>
@@ -205,7 +206,7 @@ function ResetPassword() {
           </Link>
 
           <Link to="/login">
-            ← Back to Login
+            â† Back to Login
           </Link>
         </div>
 
@@ -215,3 +216,5 @@ function ResetPassword() {
 }
 
 export default ResetPassword;
+
+

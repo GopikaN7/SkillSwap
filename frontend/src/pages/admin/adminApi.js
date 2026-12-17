@@ -1,4 +1,4 @@
-﻿export const API_BASE = "http://localhost:5000/api";
+﻿import { API_URL } from "../../config.js";
 
 export function getAdminToken() {
   return localStorage.getItem("skillswapAdminToken") || "";
@@ -30,7 +30,7 @@ export async function adminFetch(path, options = {}) {
   };
   if (token) headers.Authorization = `Bearer ${token}`;
 
-  const res = await fetch(`${API_BASE}${path}`, { ...options, headers });
+  const res = await fetch(`${API_URL}${path}`, { ...options, headers });
   const data = await res.json().catch(() => ({}));
 
   if (!res.ok) {

@@ -1,9 +1,10 @@
-
+﻿
+import { API_URL } from "../config.js";
 import React, { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./LearnSkills.css";
 
-const API = "http://localhost:5000/api";
+const API = API_URL;
 
 function LearnSkills() {
     const navigate = useNavigate();
@@ -211,7 +212,7 @@ function LearnSkills() {
                     SKILLSWAP COMMUNITY
                 </span>
 
-                <h1>Discover Amazing Skills ✨</h1>
+                <h1>Discover Amazing Skills âœ¨</h1>
 
                 <p>
                     Explore skills shared by other students and connect
@@ -247,7 +248,7 @@ function LearnSkills() {
                 </div>
             ) : filteredSkills.length === 0 ? (
                 <div className="no-skills">
-                    <h2>No skills found 🔍</h2>
+                    <h2>No skills found ðŸ”</h2>
                     <p>
                         Other students' skills will appear here.
                     </p>
@@ -263,7 +264,7 @@ function LearnSkills() {
 
                             <div className="card-top">
                                 <div className="skill-icon">
-                                    ✨
+                                    âœ¨
                                 </div>
 
                                 <span className="skill-category">
@@ -279,7 +280,7 @@ function LearnSkills() {
                             </p>
 
                             <div className="teacher-count">
-                                <span>👩‍🏫</span>
+                                <span>ðŸ‘©â€ðŸ«</span>
 
                                 <strong>
                                     {group.teachers.length}
@@ -296,7 +297,7 @@ function LearnSkills() {
                                 className="view-btn"
                                 onClick={() => setSelectedSkill(group)}
                             >
-                                Explore Teachers →
+                                Explore Teachers â†’
                             </button>
 
                         </div>
@@ -320,7 +321,7 @@ function LearnSkills() {
                             className="modal-close"
                             onClick={() => setSelectedSkill(null)}
                         >
-                            ×
+                            Ã—
                         </button>
 
                         <span className="learn-tag">
@@ -362,7 +363,7 @@ function LearnSkills() {
                                     {teacher.connectionStatus ===
                                     "accepted" ? (
                                         <span className="connected-label">
-                                            ✓ Already Connected
+                                            âœ“ Already Connected
                                         </span>
                                     ) : teacher.connectionStatus ===
                                       "sent" ? (
@@ -413,3 +414,5 @@ function LearnSkills() {
 }
 
 export default LearnSkills;
+
+

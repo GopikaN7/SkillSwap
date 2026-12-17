@@ -1,9 +1,10 @@
-
+﻿
+import { API_URL } from "../config.js";
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import "./MySkills.css";
 
-const API = "http://localhost:5000/api";
+const API = API_URL;
 
 function MySkills() {
   const navigate = useNavigate();
@@ -158,7 +159,7 @@ function MySkills() {
       </div>
 
       <div className="add-skill-section">
-        <h2>＋ Add a New Skill</h2>
+        <h2>ï¼‹ Add a New Skill</h2>
         <p>What can you teach to other students?</p>
 
         <form onSubmit={addSkill}>
@@ -216,7 +217,7 @@ function MySkills() {
           </div>
         ) : skills.length === 0 ? (
           <div className="empty-skills">
-            <div className="empty-icon">✦</div>
+            <div className="empty-icon">âœ¦</div>
             <h3>No skills added yet!</h3>
             <p>Add your first skill and start sharing your knowledge.</p>
           </div>
@@ -225,7 +226,7 @@ function MySkills() {
             {skills.map((item) => (
               <div className="my-skill-card" key={item._id}>
                 <div className="skill-card-top">
-                  <span className="skill-symbol">✦</span>
+                  <span className="skill-symbol">âœ¦</span>
                   <span className="category-tag">{item.category}</span>
                 </div>
 
@@ -250,3 +251,5 @@ function MySkills() {
 }
 
 export default MySkills;
+
+
