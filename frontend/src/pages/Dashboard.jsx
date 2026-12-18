@@ -1,6 +1,18 @@
-﻿
+
 import { API_URL } from "../config.js";
 import React, { useEffect, useState } from "react";
+import {
+  BookOpen,
+  Users,
+  ArrowLeftRight,
+  CheckCircle2,
+  Search,
+  Sparkles,
+  Inbox,
+  Sprout,
+  ArrowRight,
+  X
+} from "lucide-react";
 import "./Dashboard.css";
 import { useNavigate } from "react-router-dom";
 import NotificationBell from "../components/NotificationBell.jsx";
@@ -170,12 +182,14 @@ function Dashboard() {
             </p>
 
             <button onClick={() => navigate("/learn-skills")}>
-              Explore Skills â†’
+              <span>Explore Skills</span>
+              <ArrowRight size={16} aria-hidden="true" />
             </button>
           </div>
 
-          <div className="welcome-icon">ðŸš€</div>
-          <div className="welcome-decoration">âœ¦</div>
+          <div className="welcome-icon" aria-hidden="true">
+            <Sparkles size={56} />
+          </div>
         </section>
 
         {/* ERROR */}
@@ -205,49 +219,49 @@ function Dashboard() {
 
             <div className="stat-card stat-purple">
               <div className="stat-top">
-                <span className="stat-icon">ðŸ“š</span>
+                <span className="stat-icon"><BookOpen size={22} aria-hidden="true" /></span>
                 <span className="stat-caption">MY SKILLS</span>
               </div>
-              <h2>{loading ? "â€”" : mySkills.length}</h2>
+              <h2>{loading ? "—" : mySkills.length}</h2>
               <p>Skills you are sharing</p>
               <button onClick={() => navigate("/profile")}>
-                Manage skills â†’
+                Manage skills <ArrowRight size={14} aria-hidden="true" />
               </button>
             </div>
 
             <div className="stat-card stat-orange">
               <div className="stat-top">
-                <span className="stat-icon">ðŸ‘¥</span>
+                <span className="stat-icon"><Users size={22} aria-hidden="true" /></span>
                 <span className="stat-caption">CONNECTIONS</span>
               </div>
-              <h2>{loading ? "â€”" : connections.length}</h2>
+              <h2>{loading ? "—" : connections.length}</h2>
               <p>Students connected with you</p>
               <button onClick={() => navigate("/find-people")}>
-                Find people â†’
+                Find people <ArrowRight size={14} aria-hidden="true" />
               </button>
             </div>
 
             <div className="stat-card stat-pink">
               <div className="stat-top">
-                <span className="stat-icon">ðŸ”„</span>
+                <span className="stat-icon"><ArrowLeftRight size={22} aria-hidden="true" /></span>
                 <span className="stat-caption">TOTAL EXCHANGES</span>
               </div>
-              <h2>{loading ? "â€”" : exchanges.length}</h2>
+              <h2>{loading ? "—" : exchanges.length}</h2>
               <p>All your exchange requests</p>
               <button onClick={() => navigate("/exchanges")}>
-                View exchanges â†’
+                View exchanges <ArrowRight size={14} aria-hidden="true" />
               </button>
             </div>
 
             <div className="stat-card stat-green">
               <div className="stat-top">
-                <span className="stat-icon">ðŸ†</span>
+                <span className="stat-icon"><CheckCircle2 size={22} aria-hidden="true" /></span>
                 <span className="stat-caption">COMPLETED</span>
               </div>
-              <h2>{loading ? "â€”" : completedExchanges.length}</h2>
+              <h2>{loading ? "—" : completedExchanges.length}</h2>
               <p>Successfully completed</p>
               <button onClick={() => navigate("/exchanges")}>
-                View progress â†’
+                View progress <ArrowRight size={14} aria-hidden="true" />
               </button>
             </div>
 
@@ -260,7 +274,7 @@ function Dashboard() {
           <div className="progress-item">
             <span className="progress-dot active-dot"></span>
             <div>
-              <strong>{loading ? "â€”" : activeExchanges.length}</strong>
+              <strong>{loading ? "—" : activeExchanges.length}</strong>
               <p>Active exchanges</p>
             </div>
           </div>
@@ -270,7 +284,7 @@ function Dashboard() {
           <div className="progress-item">
             <span className="progress-dot pending-dot"></span>
             <div>
-              <strong>{loading ? "â€”" : pendingExchanges.length}</strong>
+              <strong>{loading ? "—" : pendingExchanges.length}</strong>
               <p>Pending requests</p>
             </div>
           </div>
@@ -280,7 +294,7 @@ function Dashboard() {
           <div className="progress-item">
             <span className="progress-dot completed-dot"></span>
             <div>
-              <strong>{loading ? "â€”" : completedExchanges.length}</strong>
+              <strong>{loading ? "—" : completedExchanges.length}</strong>
               <p>Completed exchanges</p>
             </div>
           </div>
@@ -296,7 +310,7 @@ function Dashboard() {
           </p>
 
           <div className="search-box">
-            <span>ðŸ”</span>
+            <Search size={18} className="search-box-icon" aria-hidden="true" />
 
             <input
               type="text"
@@ -311,7 +325,7 @@ function Dashboard() {
                 onClick={() => setSearch("")}
                 aria-label="Clear search"
               >
-                âœ•
+                <X size={16} aria-hidden="true" />
               </button>
             )}
           </div>
@@ -326,7 +340,7 @@ function Dashboard() {
                     className="dashboard-search-item"
                     onClick={() => navigate("/learn-skills")}
                   >
-                    <span>ðŸ’¡ {skill.name}</span>
+                    <span className="search-result-name"><BookOpen size={14} aria-hidden="true" /> {skill.name}</span>
                     <small>
                       {skill.user?.fullName || "SkillSwap student"}
                     </small>
@@ -356,46 +370,46 @@ function Dashboard() {
           <div className="card-container">
 
             <div className="skill-card purple">
-              <div className="card-icon">ðŸ“š</div>
+              <div className="card-icon"><BookOpen size={28} aria-hidden="true" /></div>
               <h3>Learn Skills</h3>
               <p className="card-description purple-text">
                 Discover new skills and learn from fellow students.
               </p>
               <button onClick={() => navigate("/learn-skills")}>
-                Explore â†’
+                Explore <ArrowRight size={14} aria-hidden="true" />
               </button>
             </div>
 
             <div className="skill-card orange">
-              <div className="card-icon">ðŸ‘¥</div>
+              <div className="card-icon"><Users size={28} aria-hidden="true" /></div>
               <h3>Find People</h3>
               <p className="card-description orange-text">
                 Connect with students who have skills you want to learn.
               </p>
               <button onClick={() => navigate("/find-people")}>
-                Find People â†’
+                Find People <ArrowRight size={14} aria-hidden="true" />
               </button>
             </div>
 
             <div className="skill-card pink">
-              <div className="card-icon">ðŸ”„</div>
+              <div className="card-icon"><ArrowLeftRight size={28} aria-hidden="true" /></div>
               <h3>My Exchanges</h3>
               <p className="card-description pink-text">
                 Follow your learning exchanges and track your progress.
               </p>
               <button onClick={() => navigate("/exchanges")}>
-                View Exchanges â†’
+                View Exchanges <ArrowRight size={14} aria-hidden="true" />
               </button>
             </div>
 
             <div className="skill-card purple">
-              <div className="card-icon">ðŸ“©</div>
+              <div className="card-icon"><Inbox size={28} aria-hidden="true" /></div>
               <h3>Received Requests</h3>
               <p className="card-description purple-text">
                 Check students who want to connect with you.
               </p>
               <button onClick={() => navigate("/received-requests")}>
-                View Requests â†’
+                View Requests <ArrowRight size={14} aria-hidden="true" />
               </button>
             </div>
 
@@ -420,7 +434,7 @@ function Dashboard() {
               className="view-all-btn"
               onClick={() => navigate("/exchanges")}
             >
-              View all â†’
+              View all <ArrowRight size={14} aria-hidden="true" />
             </button>
           </div>
 
@@ -430,7 +444,7 @@ function Dashboard() {
             </div>
           ) : exchanges.length === 0 ? (
             <div className="empty-state">
-              <span>ðŸŒ±</span>
+              <span className="empty-state-icon"><Sprout size={36} aria-hidden="true" /></span>
               <h3>Your learning journey starts here!</h3>
 
               <p>
@@ -439,7 +453,7 @@ function Dashboard() {
               </p>
 
               <button onClick={() => navigate("/find-people")}>
-                Find Students â†’
+                Find Students <ArrowRight size={14} aria-hidden="true" />
               </button>
             </div>
           ) : (
@@ -449,14 +463,14 @@ function Dashboard() {
                 <div className="recent-exchange" key={exchange._id}>
 
                   <div className="recent-exchange-icon">
-                    ðŸ¤
+                    <ArrowLeftRight size={18} aria-hidden="true" />
                   </div>
 
                   <div className="recent-exchange-info">
                     <strong>{getOtherPerson(exchange)}</strong>
 
                     <p>
-                      {exchange.teachSkill} â†” {exchange.learnSkill}
+                      {exchange.teachSkill} ↔ {exchange.learnSkill}
                     </p>
                   </div>
 
@@ -475,7 +489,7 @@ function Dashboard() {
         </section>
 
         <footer>
-          Made for learners, built for sharing â¤ï¸
+          Made for learners, built for sharing.
         </footer>
 
       </main>

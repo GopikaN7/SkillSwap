@@ -1,6 +1,7 @@
-﻿
+
 import { API_URL } from "../config.js";
 import React, { useState, useEffect } from "react";
+import { Sparkles, Star, GraduationCap, MessageCircle, User, BookOpen, X } from "lucide-react";
 import "./Profile.css";
 
 const API = API_URL;
@@ -312,7 +313,7 @@ function Profile() {
             <h1>My Profile</h1>
             <p>Manage your identity and showcase your skills.</p>
           </div>
-          <div className="header-decoration">âœ¦</div>
+          <div className="header-decoration"><Sparkles size={48} aria-hidden="true" /></div>
         </div>
 
         {/* PROFILE HERO */}
@@ -323,7 +324,7 @@ function Profile() {
             <div className="profile-identity-info">
               <h2>{name || "Your Name"}</h2>
               <p>{email || "Your Email"}</p>
-              <span className="student-badge">âœ¦ SkillSwap Member</span>
+              <span className="student-badge"><Sparkles size={14} aria-hidden="true" /> SkillSwap Member</span>
             </div>
           </div>
 
@@ -347,7 +348,7 @@ function Profile() {
         {/* STUDENT PERFORMANCE */}
         <section className="profile-stats">
           <div className="profile-stat-card">
-            <div className="stat-icon">â­</div>
+            <div className="stat-icon"></div>
             <div>
               <h3>{averageRating}</h3>
               <p>Average Rating</p>
@@ -356,7 +357,7 @@ function Profile() {
           </div>
 
           <div className="profile-stat-card">
-            <div className="stat-icon">ðŸŽ“</div>
+            <div className="stat-icon">“</div>
             <div>
               <h3>{completedExchanges.length}</h3>
               <p>Completed Exchanges</p>
@@ -365,7 +366,7 @@ function Profile() {
           </div>
 
           <div className="profile-stat-card">
-            <div className="stat-icon">ðŸ’¬</div>
+            <div className="stat-icon">’</div>
             <div>
               <h3>{receivedReviews.length}</h3>
               <p>Feedback Received</p>
@@ -379,7 +380,7 @@ function Profile() {
           {/* PERSONAL INFORMATION */}
           <section className="profile-section">
             <div className="section-heading">
-              <div className="section-icon">ðŸ‘¤</div>
+              <div className="section-icon">‘</div>
               <div>
                 <h3>Personal Information</h3>
                 <p>Your basic student details</p>
@@ -426,7 +427,7 @@ function Profile() {
           {/* TEACH SKILLS */}
           <section className="profile-section">
             <div className="section-heading">
-              <div className="section-icon">ðŸŽ“</div>
+              <div className="section-icon">“</div>
               <div>
                 <h3>Skills I Can Teach</h3>
                 <p>Share your knowledge with other students</p>
@@ -463,16 +464,14 @@ function Profile() {
               {skills.length > 0 ? (
                 skills.map(skill => (
                   <div className="my-skill-item" key={skill._id}>
-                    <span>âœ¦ {skill.name}</span>
+                    <span className="skill-tag-name"><Sparkles size={12} aria-hidden="true" /> {skill.name}</span>
 
                     <button
                       type="button"
                       className="remove-skill-btn"
                       onClick={() => handleDeleteSkill(skill._id)}
                       title="Remove skill"
-                    >
-                      Ã—
-                    </button>
+                    ><X size={14} aria-hidden="true" /></button>
                   </div>
                 ))
               ) : (
@@ -486,7 +485,7 @@ function Profile() {
           {/* LEARN SKILLS */}
           <section className="profile-section">
             <div className="section-heading">
-              <div className="section-icon">ðŸ“š</div>
+              <div className="section-icon">“</div>
               <div>
                 <h3>Skills I Want to Learn</h3>
                 <p>Tell others what you would like to explore</p>
@@ -514,7 +513,7 @@ function Profile() {
               className="profile-save-btn"
               disabled={saving}
             >
-              {saving ? "Saving Profile..." : "Save Profile âœ“"}
+              {saving ? "Saving Profile..." : "Save Profile"}
             </button>
           </div>
         </form>
@@ -522,7 +521,7 @@ function Profile() {
         {/* STUDENT FEEDBACK */}
         <section className="profile-section reviews-section">
           <div className="section-heading">
-            <div className="section-icon">â­</div>
+            <div className="section-icon"></div>
             <div>
               <h3>Student Feedback</h3>
               <p>What other students say about learning with you</p>
@@ -553,8 +552,9 @@ function Profile() {
                     </div>
 
                     <div className="review-rating">
-                      {"â˜…".repeat(Number(review.rating || 0))}
-                      {"â˜†".repeat(5 - Number(review.rating || 0))}
+                      {Array.from({ length: 5 }).map((_, i) => (
+                        <Star key={i} size={14} fill={i < Number(review.rating || 0) ? "currentColor" : "none"} aria-hidden="true" />
+                      ))}
                     </div>
                   </div>
 
@@ -566,7 +566,7 @@ function Profile() {
             </div>
           ) : (
             <div className="no-profile-reviews">
-              <span>ðŸ’¬</span>
+              <span>’</span>
               <h4>No feedback received yet</h4>
               <p>
                 Complete a skill exchange and receive feedback from

@@ -431,3 +431,15 @@
         margin-left: 0;
     }
 }
+
+
+.skill-icon,
+.teacher-count,
+.learn-message,
+.connected-label,
+.connect-btn,
+.view-btn { display: inline-flex; align-items: center; gap: 8px; }
+.skill-icon { justify-content: center; color: #5c4bc7; }
+.teacher-count { color: #4b5565; }
+.inline-icon { vertical-align: middle; margin-left: 6px; color: #5c4bc7; }
+.modal-close { display: inline-flex; align-items: center; justify-content: center; }

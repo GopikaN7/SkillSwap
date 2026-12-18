@@ -1,7 +1,7 @@
-﻿
 import { API_URL } from "../config.js";
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { Bell, Users, ArrowLeftRight } from "lucide-react";
 import "./NotificationBell.css";
 
 const API = API_URL;
@@ -119,7 +119,7 @@ function NotificationBell() {
         onClick={() => setIsOpen(!isOpen)}
         aria-label="Notifications"
       >
-        ðŸ””
+        <Bell size={20} aria-hidden="true" />
 
         {unreadCount > 0 && (
           <span className="notification-count">
@@ -156,8 +156,8 @@ function NotificationBell() {
                 >
                   <div className="notification-icon">
                     {notification.type.includes("exchange")
-                      ? "ðŸ”„"
-                      : "ðŸ‘¥"}
+                      ? <ArrowLeftRight size={16} aria-hidden="true" />
+                      : <Users size={16} aria-hidden="true" />}
                   </div>
 
                   <div className="notification-content">
@@ -190,5 +190,3 @@ function NotificationBell() {
 }
 
 export default NotificationBell;
-
-

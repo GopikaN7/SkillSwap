@@ -1097,3 +1097,13 @@
         max-width: 82%;
     }
 }
+
+
+.back-btn,
+.learning-option-icon,
+.attachment-preview-file,
+.chat-file-icon,
+.chat-download-icon,
+.empty-icon { display: inline-flex; align-items: center; justify-content: center; }
+.learning-session-item-head h4 { display: inline-flex; align-items: center; gap: 8px; }
+.chat-menu-trigger { line-height: 1; }

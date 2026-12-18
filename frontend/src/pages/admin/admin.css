@@ -1,4 +1,4 @@
-﻿/* ============ ADMIN THEME (scoped to admin pages) ============ */
+/* ============ ADMIN THEME (scoped to admin pages) ============ */
 :root {
   --admin-bg: #f4f6fb;
   --admin-surface: #ffffff;
@@ -387,3 +387,9 @@
 .admin-login-footer a:hover { text-decoration: underline; }
 .admin-login-note { margin: 16px 0 0; font-size: 12px; color: #8a90a5; text-align: center; line-height: 1.5; }
 @media (max-width: 480px) { .admin-login-card { padding: 28px 20px; } .admin-login-title { font-size: 24px; } }
+
+
+.admin-stat-icon { display: inline-flex; align-items: center; justify-content: center; }
+.admin-stat-icon svg { display: block; }
+.admin-nav-icon { display: inline-flex; align-items: center; justify-content: center; }
+.admin-logout-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }

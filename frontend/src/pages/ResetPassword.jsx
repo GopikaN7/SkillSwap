@@ -1,7 +1,8 @@
-﻿
+
 import { API_URL } from "../config.js";
 import { useEffect, useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
+import { LockKeyhole, ArrowLeft } from "lucide-react";
 import "./ResetPassword.css";
 
 const MIN_PASSWORD_LENGTH = 8;
@@ -135,7 +136,7 @@ function ResetPassword() {
     <div className="reset-page">
       <div className="reset-box">
 
-        <div className="reset-icon">ðŸ”</div>
+        <div className="reset-icon"><LockKeyhole size={34} aria-hidden="true" /></div>
 
         <h1>SkillSwap</h1>
         <h2>Create New Password</h2>
@@ -206,7 +207,7 @@ function ResetPassword() {
           </Link>
 
           <Link to="/login">
-            â† Back to Login
+            <ArrowLeft size={14} aria-hidden="true" /> Back to Login
           </Link>
         </div>
 

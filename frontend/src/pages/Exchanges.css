@@ -777,3 +777,10 @@
     font-size: 30px;
   }
 }
+
+
+.review-heading h3,
+.review-submitted h4,
+.review-submitted p { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.review-star { display: inline-flex; align-items: center; justify-content: center; }
+.unread-floating-btn { display: inline-flex; align-items: center; gap: 8px; }

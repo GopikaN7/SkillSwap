@@ -664,3 +664,18 @@
     padding-left: 0;
   }
 }
+
+
+.header-decoration,
+.stat-icon,
+.section-icon,
+.student-badge,
+.skill-tag span,
+.skill-tag-name,
+.review-comment-row,
+.review-quote-icon { display: inline-flex; align-items: center; gap: 8px; }
+.header-decoration { justify-content: center; color: #6b5ce7; }
+.stat-icon { justify-content: center; color: #5c4bc7; }
+.section-icon { justify-content: center; color: #5c4bc7; }
+.review-stars-row { display: inline-flex; align-items: center; gap: 2px; color: #e0a100; }
+.skill-remove-btn { display: inline-flex; align-items: center; justify-content: center; }

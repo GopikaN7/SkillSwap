@@ -1,10 +1,11 @@
-﻿import React, { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
+import { Users, Puzzle, ArrowLeftRight, Handshake, Clock3, CheckCircle2, MessageSquare, Flag } from "lucide-react";
 import { adminFetch } from "./adminApi";
 
-function StatCard({ icon, label, value, note, tone = "purple" }) {
+function StatCard({ icon: Icon, label, value, note, tone = "purple" }) {
   return (
     <div className="admin-stat-card">
-      <div className={`admin-stat-icon ${tone}`}>{icon}</div>
+      <div className={`admin-stat-icon ${tone}`}><Icon size={20} aria-hidden="true" /></div>
       <div>
         <div className="admin-stat-label">{label}</div>
         <div className="admin-stat-value">{value ?? "—"}</div>
@@ -74,14 +75,14 @@ export default function AdminDashboard() {
       ) : (
         <>
           <div className="admin-stats-grid">
-            <StatCard icon="👥" label="Total Students" value={stats.totalStudents} note={`${stats.blockedStudents || 0} blocked`} tone="purple" />
-            <StatCard icon="🧩" label="Total Skills" value={stats.totalSkills} note="Skills listed by students" tone="blue" />
-            <StatCard icon="🔁" label="Active Exchanges" value={stats.activeExchanges} note={`${stats.totalExchanges || 0} total exchanges`} tone="green" />
-            <StatCard icon="🤝" label="Total Connections" value={stats.totalConnections} note={`${stats.acceptedConnections || 0} accepted`} tone="teal" />
-            <StatCard icon="⏳" label="Pending Requests" value={stats.pendingConnections} note="Connection requests waiting" tone="amber" />
-            <StatCard icon="✅" label="Completed Exchanges" value={stats.completedExchanges} note="Successfully finished" tone="green" />
-            <StatCard icon="💬" label="Messages" value={stats.totalMessages} note="Total chat messages" tone="blue" />
-            <StatCard icon="🚩" label="Pending Reports" value={stats.pendingReports} note={`${stats.resolvedReports || 0} resolved`} tone="rose" />
+            <StatCard icon={Users} label="Total Students" value={stats.totalStudents} note={`${stats.blockedStudents || 0} blocked`} tone="purple" />
+            <StatCard icon={Puzzle} label="Total Skills" value={stats.totalSkills} note="Skills listed by students" tone="blue" />
+            <StatCard icon={ArrowLeftRight} label="Active Exchanges" value={stats.activeExchanges} note={`${stats.totalExchanges || 0} total exchanges`} tone="green" />
+            <StatCard icon={Handshake} label="Total Connections" value={stats.totalConnections} note={`${stats.acceptedConnections || 0} accepted`} tone="teal" />
+            <StatCard icon={Clock3} label="Pending Requests" value={stats.pendingConnections} note="Connection requests waiting" tone="amber" />
+            <StatCard icon={CheckCircle2} label="Completed Exchanges" value={stats.completedExchanges} note="Successfully finished" tone="green" />
+            <StatCard icon={MessageSquare} label="Messages" value={stats.totalMessages} note="Total chat messages" tone="blue" />
+            <StatCard icon={Flag} label="Pending Reports" value={stats.pendingReports} note={`${stats.resolvedReports || 0} resolved`} tone="rose" />
           </div>
 
           <div className="admin-grid-2">

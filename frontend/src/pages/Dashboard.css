@@ -185,13 +185,17 @@ body,
 }
 
 .welcome button {
-  padding: 12px 22px;
+  margin-top: 20px;
+  padding: 12px 24px;
   background: white;
-  color: #5141b8;
+  color: #5c4bc7;
   border: none;
   border-radius: 8px;
   font-weight: 700;
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .welcome button:hover {
@@ -201,17 +205,15 @@ body,
 .welcome-icon {
   position: relative;
   z-index: 2;
-  font-size: 78px;
   padding: 15px;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.welcome-decoration {
-  position: absolute;
-  right: 125px;
-  top: 15px;
-  font-size: 45px;
-  color: rgba(255, 255, 255, 0.2);
-}
+.welcome-decoration { display: none; }
+.welcome-icon svg { display: block; }
 
 /* ERROR */
 
@@ -313,7 +315,8 @@ body,
   justify-content: center;
   background: rgba(255, 255, 255, 0.75);
   border-radius: 11px;
-  font-size: 21px;
+  color: #4a3d99;
+  flex-shrink: 0;
 }
 
 .stat-caption {
@@ -343,6 +346,9 @@ body,
   font-size: 12px;
   font-weight: bold;
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .stat-card button:hover {
@@ -425,17 +431,19 @@ body,
 }
 
 .search-box {
+  margin-top: 20px;
   display: flex;
   align-items: center;
-  gap: 12px;
-  width: 100%;
-  margin: 18px 0;
-  padding: 14px 18px;
+  gap: 10px;
   background: white;
-  border: 1px solid #e1e4f0;
+  padding: 13px 16px;
   border-radius: 12px;
-  transition: 0.2s;
+  border: 1px solid #e3e4ee;
+  max-width: 560px;
+  box-shadow: 0 4px 12px rgba(31, 36, 72, 0.04);
+  transition: 0.25s;
 }
+.search-box-icon { color: #7a7f98; flex-shrink: 0; }
 
 .search-box:focus-within {
   border-color: #8876ed;
@@ -546,8 +554,8 @@ body,
   display: flex;
   justify-content: center;
   align-items: center;
-  font-size: 25px;
   background: rgba(255, 255, 255, 0.75);
+  color: #4a3d99;
 }
 
 .purple {
@@ -625,6 +633,9 @@ body,
   font-size: 13px;
   font-weight: bold;
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .view-all-btn:hover {
@@ -656,7 +667,7 @@ body,
   justify-content: center;
   background: #eee9ff;
   border-radius: 12px;
-  font-size: 21px;
+  color: #5c4bc7;
 }
 
 .recent-exchange-info {
@@ -724,14 +735,17 @@ body,
 }
 
 .empty-state button {
-  margin-top: 10px;
-  padding: 11px 18px;
-  border: none;
-  border-radius: 8px;
+  margin-top: 18px;
+  background: #5c4bc7;
   color: white;
-  background: #6651d9;
-  font-weight: bold;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 9px;
+  font-weight: 700;
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }
 
 /* FOOTER */

@@ -186,3 +186,9 @@
         flex-direction: column;
     }
 }
+
+
+.connections-header button,
+.chat-now-btn,
+.connected-label { display: inline-flex; align-items: center; gap: 8px; }
+.banner-inline-icon { vertical-align: middle; margin-left: 6px; color: #5c4bc7; }

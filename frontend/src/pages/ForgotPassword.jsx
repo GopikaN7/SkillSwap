@@ -1,7 +1,8 @@
-﻿
+
 import { API_URL } from "../config.js";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { KeyRound, ArrowLeft } from "lucide-react";
 import "./ForgotPassword.css";
 
 const DEFAULT_OTP_TTL_SECONDS = 5 * 60;
@@ -81,7 +82,7 @@ function ForgotPassword() {
     <div className="forgot-page">
       <div className="forgot-box">
 
-        <div className="forgot-icon">ðŸ”</div>
+        <div className="forgot-icon"><KeyRound size={34} aria-hidden="true" /></div>
 
         <h1>SkillSwap</h1>
         <h2>Forgot Password?</h2>
@@ -116,7 +117,7 @@ function ForgotPassword() {
         </form>
 
         <Link to="/login" className="back-login">
-          â† Back to Login
+          <ArrowLeft size={14} aria-hidden="true" /> Back to Login
         </Link>
 
       </div>

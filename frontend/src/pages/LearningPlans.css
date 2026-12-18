@@ -440,3 +440,10 @@
         font-size: 26px;
     }
 }
+
+
+.learning-plans-header h1 button,
+.plan-session,
+.session-completed-btn,
+.plan-chat-btn,
+.plans-message { display: inline-flex; align-items: center; gap: 8px; }

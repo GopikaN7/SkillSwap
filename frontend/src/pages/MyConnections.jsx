@@ -1,7 +1,8 @@
-﻿
+
 import { API_URL } from "../config.js";
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { ArrowLeft, MessageCircle, Handshake } from "lucide-react";
 import "./MyConnections.css";
 
 function MyConnections() {
@@ -66,13 +67,13 @@ function MyConnections() {
                 <h2>SkillSwap.</h2>
 
                 <button onClick={() => navigate("/dashboard")}>
-                    â† Dashboard
-                </button>
+<ArrowLeft size={16} aria-hidden="true" /> Dashboard
+        </button>
             </header>
 
             <section className="connections-banner">
                 <span>YOUR LEARNING NETWORK</span>
-                <h1>My Connections ðŸ¤</h1>
+                <h1>My Connections <Handshake size={26} className="banner-inline-icon" aria-hidden="true" /></h1>
                 <p>Connect, communicate and learn together.</p>
             </section>
 
@@ -135,15 +136,15 @@ function MyConnections() {
                                     )}
 
                                     <span className="connected-label">
-                                        âœ“ Connected
-                                    </span>
+<CheckCircle2 size={14} aria-hidden="true" /> Connected
+                  </span>
 
                                     <button
                                         className="chat-now-btn"
                                         onClick={() => navigate(`/chat/${person._id}`)}
                                     >
-                                        Chat Now â†’
-                                    </button>
+                                        Chat Now <MessageCircle size={15} aria-hidden="true" />
+                  </button>
                                 </article>
                             );
                         })}

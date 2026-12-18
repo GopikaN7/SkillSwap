@@ -1,6 +1,7 @@
-﻿
+
 import { API_URL } from "../config.js";
 import React, { useEffect, useState } from "react";
+import { MessageCircle, Star, X, ArrowRight, CheckCircle2 } from "lucide-react";
 import "./Exchanges.css";
 import { useNavigate } from "react-router-dom";
 
@@ -508,7 +509,7 @@ function Exchanges() {
         onClick={() => handleChat(personId)}
         disabled={!personId}
       >
-        ðŸ’¬ Chat Now
+<MessageCircle size={15} aria-hidden="true" /> Chat Now
 
         {count > 0 && (
           <span className="unread-badge">
@@ -534,16 +535,16 @@ function Exchanges() {
       <div className="exchange-review-section">
 
         <div className="review-heading">
-          <span>â­</span>
+          <span></span>
           <h3>Rate Your Learning Experience</h3>
         </div>
 
         {myReview ? (
           <div className="review-submitted">
-            <h4>âœ“ Feedback Submitted</h4>
+            <h4><CheckCircle2 size={16} aria-hidden="true" /> Feedback Submitted</h4>
 
             <p>
-              Your rating: {"â­".repeat(myReview.rating)}
+              Your rating: {Array.from({length: myReview.rating}).map((_,i)=><Star key={i} size={14} fill="currentColor" aria-hidden="true" />)}
             </p>
 
             {myReview.feedback && (
@@ -577,9 +578,7 @@ function Exchanges() {
                     )
                   }
                   aria-label={`Rate ${star} stars`}
-                >
-                  â˜…
-                </button>
+                ><Star size={22} fill="currentColor" aria-hidden="true" /></button>
               ))}
             </div>
 
@@ -637,7 +636,7 @@ function Exchanges() {
                   </strong>
 
                   <span>
-                    {"â­".repeat(review.rating)}
+                    {Array.from({length: review.rating}).map((_,i)=><Star key={i} size={13} fill="currentColor" aria-hidden="true" />)}
                   </span>
                 </div>
 
@@ -670,7 +669,7 @@ function Exchanges() {
 
         {totalUnread > 0 && (
           <div className="unread-summary">
-            ðŸ’¬ You have {totalUnread} unread message
+You have {totalUnread} unread message
             {totalUnread !== 1 ? "s" : ""}
           </div>
         )}
@@ -682,7 +681,7 @@ function Exchanges() {
           {message}
 
           <button onClick={() => setMessage("")}>
-            Ã—
+            ×
           </button>
         </div>
       )}
@@ -920,7 +919,7 @@ function Exchanges() {
                       {item.status === "completed" && (
                         <>
                           <p className="exchange-completed-text">
-                            âœ“ Both students confirmed. Exchange completed!
+                            Both students confirmed. Exchange completed!
                           </p>
 
                           {renderReviewSection(
@@ -968,7 +967,7 @@ function Exchanges() {
                 <button
                   onClick={() => navigate("/find-people")}
                 >
-                  Find People â†’
+                  Find People <ArrowRight size={14} aria-hidden="true" />
                 </button>
 
               </div>
@@ -1025,7 +1024,7 @@ function Exchanges() {
                         </div>
 
                         <span className="accepted-badge">
-                          âœ“ Connected
+                          Connected
                         </span>
 
                       </div>
@@ -1040,7 +1039,7 @@ function Exchanges() {
                       <div className="exchange-skill-group">
 
                         <h4>
-                          ðŸ’¡ Skills They Can Teach
+Skills They Can Teach
                         </h4>
 
                         <div className="exchange-skill-tags teach-tags">
@@ -1065,7 +1064,7 @@ function Exchanges() {
                       <div className="exchange-skill-group">
 
                         <h4>
-                          ðŸ“š Skills They Want to Learn
+Skills They Want to Learn
                         </h4>
 
                         <div className="exchange-skill-tags learn-tags">

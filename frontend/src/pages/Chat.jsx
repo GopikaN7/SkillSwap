@@ -1,8 +1,9 @@
-﻿
+
 import React, { useState, useEffect, useRef } from "react";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { io } from "socket.io-client";
 import { API_URL, SOCKET_URL, SERVER_URL } from "../config.js";
+import { ArrowLeft, BookOpen, Handshake, CalendarDays, X, Paperclip, Download, FileText, Check, CheckCheck, MessageCircle } from "lucide-react";
 import "./Chat.css";
 
 function Chat() {
@@ -732,11 +733,8 @@ function Chat() {
                 {/* HEADER */}
                 <div className="chat-topbar">
 
-                    <button
-                        className="back-btn"
-                        onClick={() => navigate(-1)}
-                    >
-                        â†
+                    <button className="back-btn" onClick={() => navigate(-1)} aria-label="Back">
+                        <ArrowLeft size={20} aria-hidden="true" />
                     </button>
 
                     <div className="partner-avatar">
@@ -788,10 +786,10 @@ function Chat() {
 
                             {plan && (
                                 <p>
-                                    {plan.exchange?.teachSkill} â†”{" "}
+                                    {plan.exchange?.teachSkill} ↔ 
                                     {plan.exchange?.learnSkill}
                                     {plan.sessionDate
-                                        ? ` Â· Session ${plan.sessionDate}${
+                                        ? ` · Session ${plan.sessionDate}${
                                               plan.sessionTime
                                                   ? ` at ${plan.sessionTime}`
                                                   : ""
@@ -827,7 +825,7 @@ function Chat() {
                             className="learning-option-card"
                             onClick={openMaterialUpload}
                         >
-                            <div className="learning-option-icon">ðŸ“š</div>
+                            <div className="learning-option-icon"></div>
 
                             <div className="learning-option-details">
                                 <h4>Share Materials</h4>
@@ -844,7 +842,7 @@ function Chat() {
                                 setActiveLearningOption("meet");
                             }}
                         >
-                            <div className="learning-option-icon">ðŸ¤</div>
+                            <div className="learning-option-icon"></div>
 
                             <div className="learning-option-details">
                                 <h4>Meet & Learn</h4>
@@ -861,7 +859,7 @@ function Chat() {
                                 setActiveLearningOption("online");
                             }}
                         >
-                            <div className="learning-option-icon">ðŸ“…</div>
+                            <div className="learning-option-icon"></div>
 
                             <div className="learning-option-details">
                                 <h4>Online Schedule</h4>
@@ -883,11 +881,11 @@ function Chat() {
                                 className="learning-modal-close"
                                 onClick={closeLearningForm}
                             >
-                                âœ•
+                                <X size={16} aria-hidden="true" />
                             </button>
 
                             <div className="learning-modal-icon">
-                                {activeLearningOption === "meet" ? "ðŸ¤" : "ðŸ“…"}
+                                {activeLearningOption === "meet" ? <Handshake size={18} aria-hidden="true" /> : <CalendarDays size={18} aria-hidden="true" />}
                             </div>
 
                             <h2>
@@ -1008,7 +1006,7 @@ function Chat() {
                     {sessions.length > 0 && (
                         <div className="session-requests-list">
 
-                            <h3>ðŸ“… Learning Session Requests</h3>
+                            <h3><CalendarDays size={18} aria-hidden="true" /> Learning Session Requests</h3>
 
                             {sessions.map((session) => {
 
@@ -1027,8 +1025,7 @@ function Chat() {
                                         <div className="session-request-header">
                                             <strong>
                                                 {session.sessionType === "in_person"
-                                                    ? "ðŸ¤ Meet & Learn"
-                                                    : "ðŸ’» Online Session"}
+                                                    ? "Meet & Learn" : "Online Session"}
                                             </strong>
 
                                             <span className={`session-status ${session.status}`}>
@@ -1087,7 +1084,7 @@ function Chat() {
                                                 >
                                                     {respondingSession === session._id
                                                         ? "Please wait..."
-                                                        : "âœ“ Accept"}
+                                                        : "Accept"}
                                                 </button>
 
                                                 <button
@@ -1100,7 +1097,7 @@ function Chat() {
                                                     }
                                                     disabled={respondingSession === session._id}
                                                 >
-                                                    âœ• Reject
+                                                    <X size={16} aria-hidden="true" /> Reject
                                                 </button>
 
                                             </div>
@@ -1108,7 +1105,7 @@ function Chat() {
 
                                         {isRequester && session.status === "pending" && (
                                             <p className="session-waiting-text">
-                                                â³ Waiting for the other student to respond.
+                                                Waiting for the other student to respond.
                                             </p>
                                         )}
 
@@ -1138,7 +1135,7 @@ function Chat() {
                     ) : messages.length === 0 ? (
 
                         <div className="chat-empty">
-                            <div className="empty-icon">ðŸ’¬</div>
+                            <div className="empty-icon"><MessageCircle size={40} aria-hidden="true" /></div>
 
                             <h3>Start Your Conversation!</h3>
 
@@ -1203,7 +1200,7 @@ function Chat() {
                                                     rel="noopener noreferrer"
                                                     className="chat-file-card"
                                                 >
-                                                    <span className="chat-file-icon">ðŸ“„</span>
+                                                    <span className="chat-file-icon"><FileText size={18} aria-hidden="true" /></span>
 
                                                     <span className="chat-file-details">
                                                         <strong>
@@ -1215,7 +1212,7 @@ function Chat() {
                                                         </small>
                                                     </span>
 
-                                                    <span className="chat-download-icon">â¬‡</span>
+                                                    <span className="chat-download-icon"><Download size={16} aria-hidden="true" /></span>
                                                 </a>
                                             )}
 
@@ -1227,7 +1224,7 @@ function Chat() {
                                                     <span
                                                         className={`message-tick ${message.isRead ? "seen" : ""}`}
                                                     >
-                                                        {message.isRead ? "âœ“âœ“" : "âœ“"}
+                                                        {message.isRead ? <CheckCheck size={14} aria-hidden="true" /> : <Check size={14} aria-hidden="true" />}
                                                     </span>
                                                 )}
 
@@ -1290,7 +1287,7 @@ function Chat() {
                                 className="attachment-preview-image"
                             />
                         ) : (
-                            <div className="attachment-preview-file">ðŸ“„</div>
+                            <div className="attachment-preview-file"><FileText size={22} aria-hidden="true" /></div>
                         )}
 
                         <div className="attachment-preview-details">
@@ -1303,7 +1300,7 @@ function Chat() {
                             className="remove-attachment-btn"
                             onClick={removeSelectedFile}
                         >
-                            âœ•
+                            <X size={16} aria-hidden="true" />
                         </button>
 
                     </div>
@@ -1330,7 +1327,7 @@ function Chat() {
                         title="Attach image or document"
                         disabled={sending}
                     >
-                        ðŸ“Ž
+                        <Paperclip size={20} aria-hidden="true" />
                     </button>
 
                     <input
@@ -1351,7 +1348,7 @@ function Chat() {
                 </form>
 
                 <p className="chat-footer">
-                    Connect â€¢ Share â€¢ Learn with SkillSwap
+                    Connect · Share · Learn with SkillSwap
                 </p>
 
             </div>

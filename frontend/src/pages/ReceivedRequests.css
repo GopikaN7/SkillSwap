@@ -293,3 +293,8 @@
   flex-wrap: wrap;
   gap: 10px;
 }
+
+
+.requests-header button,
+.connected-label,
+.chat-btn-small { display: inline-flex; align-items: center; gap: 8px; }

@@ -1,4 +1,4 @@
-﻿const trimTrailingSlash = (value = "") => String(value).trim().replace(/\/+$/, "");
+const trimTrailingSlash = (value = "") => String(value).trim().replace(/\/+$/, "");
 
 const requireEnv = (value, name) => {
   const normalized = trimTrailingSlash(value);

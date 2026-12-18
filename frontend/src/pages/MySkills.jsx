@@ -1,7 +1,8 @@
-﻿
+
 import { API_URL } from "../config.js";
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { Plus, Sparkles, X } from "lucide-react";
 import "./MySkills.css";
 
 const API = API_URL;
@@ -159,7 +160,7 @@ function MySkills() {
       </div>
 
       <div className="add-skill-section">
-        <h2>ï¼‹ Add a New Skill</h2>
+        <h2><Plus size={20} aria-hidden="true" /> Add a New Skill</h2>
         <p>What can you teach to other students?</p>
 
         <form onSubmit={addSkill}>
@@ -217,7 +218,7 @@ function MySkills() {
           </div>
         ) : skills.length === 0 ? (
           <div className="empty-skills">
-            <div className="empty-icon">âœ¦</div>
+            <div className="empty-icon"><Sparkles size={28} aria-hidden="true" /></div>
             <h3>No skills added yet!</h3>
             <p>Add your first skill and start sharing your knowledge.</p>
           </div>
@@ -226,7 +227,7 @@ function MySkills() {
             {skills.map((item) => (
               <div className="my-skill-card" key={item._id}>
                 <div className="skill-card-top">
-                  <span className="skill-symbol">âœ¦</span>
+                  <span className="skill-symbol"><Sparkles size={16} aria-hidden="true" /></span>
                   <span className="category-tag">{item.category}</span>
                 </div>
 

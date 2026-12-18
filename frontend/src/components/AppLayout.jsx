@@ -1,15 +1,25 @@
 import React from "react";
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
+import {
+  LayoutDashboard,
+  BookOpen,
+  Users,
+  Inbox,
+  ArrowLeftRight,
+  ClipboardList,
+  UserRound,
+  LogOut,
+} from "lucide-react";
 import "./AppLayout.css";
 
 const NAV_LINKS = [
-  { to: "/dashboard", label: "⌂ Dashboard" },
-  { to: "/learn-skills", label: "📚 Explore Skills" },
-  { to: "/find-people", label: "👥 Find People" },
-  { to: "/received-requests", label: "📩 Received Requests" },
-  { to: "/exchanges", label: "🔄 My Exchanges" },
-  { to: "/learning-plans", label: "📝 Learning Plans" },
-  { to: "/profile", label: "👤 My Profile" }
+  { to: "/dashboard", label: "Dashboard", Icon: LayoutDashboard },
+  { to: "/learn-skills", label: "Explore Skills", Icon: BookOpen },
+  { to: "/find-people", label: "Find People", Icon: Users },
+  { to: "/received-requests", label: "Received Requests", Icon: Inbox },
+  { to: "/exchanges", label: "My Exchanges", Icon: ArrowLeftRight },
+  { to: "/learning-plans", label: "Learning Plans", Icon: ClipboardList },
+  { to: "/profile", label: "My Profile", Icon: UserRound },
 ];
 
 function AppLayout() {
@@ -42,13 +52,14 @@ function AppLayout() {
         </div>
 
         <nav className="app-nav">
-          {NAV_LINKS.map((link) => (
+          {NAV_LINKS.map(({ to, label, Icon }) => (
             <NavLink
-              key={link.to}
-              to={link.to}
+              key={to}
+              to={to}
               className={({ isActive }) => (isActive ? "active" : "")}
             >
-              {link.label}
+              <Icon className="app-nav-icon" size={18} aria-hidden="true" />
+              <span>{label}</span>
             </NavLink>
           ))}
         </nav>
@@ -64,7 +75,8 @@ function AppLayout() {
             className="app-logout-btn"
             onClick={handleLogout}
           >
-            Logout ↪
+            <LogOut size={16} aria-hidden="true" />
+            <span>Logout</span>
           </button>
 
           <p className="app-sidebar-copy">SkillSwap © 2026</p>

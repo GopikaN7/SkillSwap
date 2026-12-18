@@ -1,7 +1,8 @@
-﻿
+
 import { API_URL } from "../config.js";
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { ArrowLeft, CheckCircle2, CalendarDays, MessageCircle, X } from "lucide-react";
 import "./LearningPlans.css";
 
 const API = API_URL;
@@ -311,7 +312,7 @@ function LearningPlans() {
       {message && (
         <div className="learning-message">
           {message}
-          <button onClick={() => setMessage("")}>Ã—</button>
+          <button onClick={() => setMessage("")} aria-label="Dismiss"><X size={16} aria-hidden="true" /></button>
         </div>
       )}
 
@@ -370,7 +371,7 @@ function LearningPlans() {
 
                       {existingPlan ? (
                         <div className="plan-exists">
-                          <span>âœ“</span>
+                          <span className="plan-complete-icon"><CheckCircle2 size={14} aria-hidden="true" /></span>
                           Learning plan already created
                         </div>
                       ) : (
@@ -482,8 +483,8 @@ function LearningPlans() {
                           key={exchange._id}
                           value={exchange._id}
                         >
-                          {person?.fullName || "SkillSwap Member"} Â·{" "}
-                          {exchange.teachSkill} â†” {exchange.learnSkill}
+                          {person?.fullName || "SkillSwap Member"} ·{" "}
+                          {exchange.teachSkill} ↔ {exchange.learnSkill}
                         </option>
                       );
                     })}
@@ -534,7 +535,7 @@ function LearningPlans() {
                               : "plan-status active"
                           }
                         >
-                          {isCompleted ? "âœ“ Completed" : "Pending"}
+                          {isCompleted ? "Completed" : "Pending"}
                         </span>
                       </div>
 
@@ -542,13 +543,13 @@ function LearningPlans() {
                         {plan.exchange?.teachSkill && (
                           <p>
                             <strong>Exchange:</strong>{" "}
-                            {plan.exchange.teachSkill} â†”{" "}
+                            {plan.exchange.teachSkill} ↔{" "}
                             {plan.exchange.learnSkill}
                           </p>
                         )}
 
                         <p className="plan-session">
-                          <strong>ðŸ“… Session:</strong>{" "}
+                          <strong><CalendarDays size={14} aria-hidden="true" /> Session:</strong>{" "}
                           {formatSession(
                             plan.sessionDate,
                             plan.sessionTime
@@ -566,7 +567,7 @@ function LearningPlans() {
                       <p className="progress-caption">
                         {plan.topics.filter((topic) => topic.completed).length}
                         {" "}of {plan.topics.length} topics completed
-                        {" Â· "}
+                        {" · "}
                         <span className="progress-number-inline">
                           {progress}%
                         </span>
@@ -604,7 +605,7 @@ function LearningPlans() {
 
                       {isCompleted ? (
                         <div className="plan-completed">
-                          ðŸŽ‰ Learning plan completed!
+                          <CheckCircle2 size={16} aria-hidden="true" /> Learning plan completed!
                         </div>
                       ) : progress === 100 ? (
                         <p className="plan-hint">
@@ -619,7 +620,7 @@ function LearningPlans() {
                           className="plan-chat-button"
                           onClick={() => openPlanChat(plan)}
                         >
-                          ðŸ’¬ Chat about this plan
+                          <MessageCircle size={14} aria-hidden="true" /> Chat about this plan
                         </button>
 
                         {isCompleted ? (

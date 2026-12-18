@@ -341,3 +341,8 @@ body,
     font-size: 23px;
   }
 }
+
+
+.empty-icon { display: inline-flex; align-items: center; justify-content: center; color: #5c4bc7; }
+.skill-symbol { display: inline-flex; align-items: center; color: #5c4bc7; }
+.my-skills-page h2 { display: inline-flex; align-items: center; gap: 8px; }

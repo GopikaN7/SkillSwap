@@ -1,4 +1,5 @@
-﻿import React, { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
+import { MessageSquare, TrendingUp, MessagesSquare, Flag, ArrowLeftRight, ArrowRight } from "lucide-react";
 import { adminFetch } from "./adminApi";
 import { SERVER_URL } from "../../config.js";
 
@@ -70,19 +71,19 @@ export default function AdminChats() {
         <>
           <div className="admin-stats-grid" style={{ gridTemplateColumns: "repeat(4, minmax(0,1fr))" }}>
             <div className="admin-stat-card">
-              <div className="admin-stat-icon blue">💬</div>
+              <div className="admin-stat-icon blue"><MessageSquare size={20} aria-hidden="true" /></div>
               <div><div className="admin-stat-label">Total Messages</div><div className="admin-stat-value">{stats.totalMessages ?? 0}</div><div className="admin-stat-note">All-time platform messages</div></div>
             </div>
             <div className="admin-stat-card">
-              <div className="admin-stat-icon green">📈</div>
+              <div className="admin-stat-icon green"><TrendingUp size={20} aria-hidden="true" /></div>
               <div><div className="admin-stat-label">Messages Today</div><div className="admin-stat-value">{stats.messagesToday ?? 0}</div><div className="admin-stat-note">Sent since midnight</div></div>
             </div>
             <div className="admin-stat-card">
-              <div className="admin-stat-icon purple">🗂️</div>
+              <div className="admin-stat-icon purple"><MessagesSquare size={20} aria-hidden="true" /></div>
               <div><div className="admin-stat-label">Active Conversations</div><div className="admin-stat-value">{stats.totalConversations ?? 0}</div><div className="admin-stat-note">Recent conversation pairs</div></div>
             </div>
             <div className="admin-stat-card">
-              <div className="admin-stat-icon rose">🚩</div>
+              <div className="admin-stat-icon rose"><Flag size={20} aria-hidden="true" /></div>
               <div><div className="admin-stat-label">Chat Reports</div><div className="admin-stat-value">{stats.reportedChatReports ?? 0}</div><div className="admin-stat-note">Reports marked as chat</div></div>
             </div>
           </div>
@@ -139,7 +140,7 @@ export default function AdminChats() {
                 <table className="admin-table">
                   <thead>
                     <tr>
-                      <th>From → To</th>
+                      <th>From <ArrowRight size={12} aria-hidden="true" style={{verticalAlign:'middle'}} /> To</th>
                       <th>Type</th>
                       <th>Time</th>
                     </tr>
@@ -150,7 +151,7 @@ export default function AdminChats() {
                     ) : recent.map((m) => (
                       <tr key={m.id}>
                         <td>
-                          <div style={{ fontWeight: 600 }}>{m.sender?.fullName || "User"} → {m.receiver?.fullName || "User"}</div>
+                          <div style={{ fontWeight: 600 }}>{m.sender?.fullName || "User"} <ArrowRight size={12} aria-hidden="true" style={{verticalAlign:'middle'}} /> {m.receiver?.fullName || "User"}</div>
                         </td>
                         <td><span className={`admin-badge ${m.hasAttachment ? "blue" : "gray"}`}>{m.messageType || "text"}</span></td>
                         <td className="muted">{formatDate(m.createdAt)}</td>

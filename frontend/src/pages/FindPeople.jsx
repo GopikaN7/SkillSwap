@@ -1,7 +1,8 @@
-﻿
+
 import { API_URL } from "../config.js";
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { Search, ArrowLeft } from "lucide-react";
 import "./FindPeople.css";
 
 function FindPeople() {
@@ -158,7 +159,7 @@ function FindPeople() {
         <h2>SkillSwap.</h2>
 
         <button onClick={() => navigate("/dashboard")}>
-          â† Dashboard
+<ArrowLeft size={16} aria-hidden="true" /> Dashboard
         </button>
       </header>
 
@@ -166,7 +167,7 @@ function FindPeople() {
       <section className="people-banner">
         <span>SKILLSWAP COMMUNITY</span>
 
-        <h1>Find Your Learning Partners ðŸ‘¥</h1>
+        <h1>Find Your Learning Partners</h1>
 
         <p>
           Discover registered students, share knowledge and grow together.
@@ -175,7 +176,7 @@ function FindPeople() {
 
       {/* SEARCH */}
       <div className="people-search">
-        <span>ðŸ”</span>
+        <Search size={18} className="people-search-icon" aria-hidden="true" />
 
         <input
           type="text"
@@ -228,16 +229,16 @@ function FindPeople() {
               ? person.fullName.charAt(0).toUpperCase()
               : "U";
 
-            let buttonText = "Connect â†’";
+            let buttonText = "Connect";
             let buttonClass = "";
             let disabled = false;
 
             if (status === "sent") {
-              buttonText = "Request Sent âœ“";
+              buttonText = "Request Sent";
               buttonClass = "request-sent";
               disabled = true;
             } else if (status === "accepted") {
-              buttonText = "Already Connected âœ“";
+              buttonText = "Already Connected";
               buttonClass = "request-sent";
               disabled = true;
             } else if (status === "received") {

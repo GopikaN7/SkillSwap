@@ -1,7 +1,8 @@
-﻿
+
 import { API_URL } from "../config.js";
 import { useEffect, useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
+import { MailCheck, ArrowLeft } from "lucide-react";
 import "./VerifyOTP.css";
 
 const DEFAULT_OTP_TTL_SECONDS = 5 * 60;
@@ -199,7 +200,7 @@ function VerifyOTP() {
     <div className="verify-page">
       <div className="verify-box">
 
-        <div className="verify-icon">ðŸ“©</div>
+        <div className="verify-icon"><MailCheck size={34} aria-hidden="true" /></div>
 
         <h1>SkillSwap</h1>
         <h2>Verify OTP</h2>
@@ -272,7 +273,7 @@ function VerifyOTP() {
         </div>
 
         <Link to="/forgot-password" className="verify-back">
-          â† Change Email
+          <ArrowLeft size={14} aria-hidden="true" /> Change Email
         </Link>
 
       </div>

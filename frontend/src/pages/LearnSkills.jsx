@@ -1,7 +1,8 @@
-﻿
+
 import { API_URL } from "../config.js";
 import React, { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { Sparkles, BookOpen, Users, ArrowRight, X, CheckCircle2, Clock } from "lucide-react";
 import "./LearnSkills.css";
 
 const API = API_URL;
@@ -212,7 +213,7 @@ function LearnSkills() {
                     SKILLSWAP COMMUNITY
                 </span>
 
-                <h1>Discover Amazing Skills âœ¨</h1>
+                <h1>Discover Amazing Skills <Sparkles size={28} className="inline-icon" aria-hidden="true" /></h1>
 
                 <p>
                     Explore skills shared by other students and connect
@@ -248,7 +249,7 @@ function LearnSkills() {
                 </div>
             ) : filteredSkills.length === 0 ? (
                 <div className="no-skills">
-                    <h2>No skills found ðŸ”</h2>
+                    <h2>No skills found</h2>
                     <p>
                         Other students' skills will appear here.
                     </p>
@@ -263,9 +264,7 @@ function LearnSkills() {
                         >
 
                             <div className="card-top">
-                                <div className="skill-icon">
-                                    âœ¨
-                                </div>
+                                <div className="skill-icon"><BookOpen size={22} aria-hidden="true" /></div>
 
                                 <span className="skill-category">
                                     COMMUNITY SKILL
@@ -280,7 +279,7 @@ function LearnSkills() {
                             </p>
 
                             <div className="teacher-count">
-                                <span>ðŸ‘©â€ðŸ«</span>
+                                <Users size={16} aria-hidden="true" />
 
                                 <strong>
                                     {group.teachers.length}
@@ -297,7 +296,7 @@ function LearnSkills() {
                                 className="view-btn"
                                 onClick={() => setSelectedSkill(group)}
                             >
-                                Explore Teachers â†’
+                                Explore Teachers <ArrowRight size={14} aria-hidden="true" />
                             </button>
 
                         </div>
@@ -321,7 +320,7 @@ function LearnSkills() {
                             className="modal-close"
                             onClick={() => setSelectedSkill(null)}
                         >
-                            Ã—
+                            <X size={18} aria-hidden="true" />
                         </button>
 
                         <span className="learn-tag">
@@ -363,7 +362,7 @@ function LearnSkills() {
                                     {teacher.connectionStatus ===
                                     "accepted" ? (
                                         <span className="connected-label">
-                                            âœ“ Already Connected
+<CheckCircle2 size={14} aria-hidden="true" /> Already Connected
                                         </span>
                                     ) : teacher.connectionStatus ===
                                       "sent" ? (

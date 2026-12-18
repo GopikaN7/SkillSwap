@@ -394,3 +394,10 @@ body,
     padding: 25px 20px;
   }
 }
+
+
+.people-header button,
+.people-search,
+.connect-btn { display: inline-flex; align-items: center; gap: 8px; }
+.people-search-icon { color: #6b7280; flex-shrink: 0; }
+.connect-btn { justify-content: center; }

@@ -1,7 +1,8 @@
-﻿
+
 import { API_URL } from "../config.js";
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { ArrowLeft, MessageCircle, CheckCircle2, Users } from "lucide-react";
 import "./ReceivedRequests.css";
 
 function ReceivedRequests() {
@@ -221,13 +222,13 @@ function ReceivedRequests() {
         <h2>SkillSwap.</h2>
 
         <button onClick={() => navigate("/dashboard")}>
-          â† Dashboard
+          <ArrowLeft size={16} aria-hidden="true" /> Dashboard
         </button>
       </header>
 
       <section className="received-banner">
         <span>YOUR COMMUNITY</span>
-        <h1>Connection Requests ðŸ‘¥</h1>
+        <h1>Connection Requests</h1>
         <p>Manage your skill-learning connections.</p>
       </section>
 
@@ -345,7 +346,7 @@ function ReceivedRequests() {
             <section className="connection-section accepted-section">
 
               <div className="received-title">
-                <h2>My Accepted Connections ðŸ’œ</h2>
+                <h2>My Accepted Connections</h2>
                 <span>{acceptedConnections.length} Connected</span>
               </div>
 
@@ -394,7 +395,7 @@ function ReceivedRequests() {
                           )}
 
                           <span className="accepted-label">
-                            âœ“ Connected
+                            <CheckCircle2 size={14} aria-hidden="true" /> Connected
                           </span>
                         </div>
 
@@ -406,7 +407,7 @@ function ReceivedRequests() {
                               navigate(`/chat/${person._id}`)
                             }
                           >
-                            ðŸ’¬ Chat Now
+                            <MessageCircle size={15} aria-hidden="true" /> Chat Now
                           </button>
 
                           <button
