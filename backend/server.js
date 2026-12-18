@@ -10,6 +10,7 @@ const { Server } = require("socket.io");
 
 const connectDB = require("./config/db");
 const { verifyMailer } = require("./config/mailer");
+const { seedAdmin } = require("./createAdmin");
 
 // ROUTES
 const authRoutes = require("./routes/authRoutes");
@@ -245,6 +246,17 @@ const startServer = async () => {
     try {
 
         await connectDB();
+
+        // Ensure the admin account exists and matches the current env vars.
+        // Runs on every start so Render env changes (password/name) take effect.
+        try {
+            const { action, email } = await seedAdmin();
+            console.log(`[startup] Admin seed complete: ${action} (${email}).`);
+        } catch (seedError) {
+            // Do not block the server if admin env vars are not configured,
+            // but make the misconfiguration visible in logs.
+            console.error("[startup] Admin seed skipped/failed:", seedError.message);
+        }
 
         const PORT = process.env.PORT || 5000;
 
