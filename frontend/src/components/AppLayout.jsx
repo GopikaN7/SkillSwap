@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import {
   LayoutDashboard,
@@ -9,6 +9,8 @@ import {
   ClipboardList,
   UserRound,
   LogOut,
+  Menu,
+  X,
 } from "lucide-react";
 import "./AppLayout.css";
 
@@ -24,6 +26,7 @@ const NAV_LINKS = [
 
 function AppLayout() {
   const navigate = useNavigate();
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const user = (() => {
     try {
@@ -41,7 +44,17 @@ function AppLayout() {
 
   return (
     <div className="app-layout">
-      <aside className="app-sidebar">
+      <button
+        type="button"
+        className="app-menu-toggle"
+        aria-label="Open menu"
+        aria-expanded={sidebarOpen}
+        onClick={() => setSidebarOpen(true)}
+      >
+        <Menu size={22} aria-hidden="true" />
+      </button>
+
+      <aside className={`app-sidebar${sidebarOpen ? " open" : ""}`}>
         <div className="app-brand">
           <img
             src="/favicon.svg"
@@ -49,6 +62,15 @@ function AppLayout() {
             className="app-brand-logo"
           />
           <h2>SkillSwap</h2>
+
+          <button
+            type="button"
+            className="app-sidebar-close"
+            aria-label="Close menu"
+            onClick={() => setSidebarOpen(false)}
+          >
+            <X size={20} aria-hidden="true" />
+          </button>
         </div>
 
         <nav className="app-nav">
@@ -57,6 +79,7 @@ function AppLayout() {
               key={to}
               to={to}
               className={({ isActive }) => (isActive ? "active" : "")}
+              onClick={() => setSidebarOpen(false)}
             >
               <Icon className="app-nav-icon" size={18} aria-hidden="true" />
               <span>{label}</span>
