@@ -815,15 +815,20 @@ You have {totalUnread} unread message
                       </div>
 
                       <div className="exchange-details">
-                        <p>
-                          <strong>Teaching:</strong>{" "}
-                          {item.teachSkill}
-                        </p>
-
-                        <p>
-                          <strong>Learning:</strong>{" "}
-                          {item.learnSkill}
-                        </p>
+                        {(() => {
+                          const teaching = isRequester ? item.teachSkill : item.learnSkill;
+                          const learning = isRequester ? item.learnSkill : item.teachSkill;
+                          return (
+                            <>
+                              <p>
+                                <strong>Teaching:</strong> {teaching}
+                              </p>
+                              <p>
+                                <strong>Learning:</strong> {learning}
+                              </p>
+                            </>
+                          );
+                        })()}
                       </div>
 
                       {/* PENDING REQUEST */}

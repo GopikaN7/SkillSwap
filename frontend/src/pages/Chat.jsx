@@ -786,8 +786,13 @@ function Chat() {
 
                             {plan && (
                                 <p>
-                                    {plan.exchange?.teachSkill} ↔ 
-                                    {plan.exchange?.learnSkill}
+                                    {(() => {
+                                        const requesterId = String(plan.exchange?.requester?._id || plan.exchange?.requester || "");
+                                        const isRequester = requesterId === currentUserId;
+                                        const teaching = isRequester ? plan.exchange?.teachSkill : plan.exchange?.learnSkill;
+                                        const learning = isRequester ? plan.exchange?.learnSkill : plan.exchange?.teachSkill;
+                                        return `${teaching || ""} ↔ ${learning || ""}`;
+                                    })()}
                                     {plan.sessionDate
                                         ? ` · Session ${plan.sessionDate}${
                                               plan.sessionTime

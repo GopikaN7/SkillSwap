@@ -2,7 +2,7 @@
 import { API_URL } from "../config.js";
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { ArrowLeft, CheckCircle2, CalendarDays, MessageCircle, X } from "lucide-react";
+import { ArrowLeft, CheckCircle2, MessageCircle, X } from "lucide-react";
 import "./LearningPlans.css";
 
 const API = API_URL;
@@ -111,16 +111,6 @@ function LearningPlans() {
       return;
     }
 
-    if (
-      (form.sessionDate && !form.sessionTime) ||
-      (!form.sessionDate && form.sessionTime)
-    ) {
-      setMessage(
-        "Please choose both a session date and a session time, or leave both empty."
-      );
-      return;
-    }
-
     try {
       setBusyId(exchangeId);
       setMessage("");
@@ -130,9 +120,7 @@ function LearningPlans() {
         body: JSON.stringify({
           exchangeId,
           title: form.title.trim(),
-          topics,
-          sessionDate: form.sessionDate || "",
-          sessionTime: form.sessionTime || ""
+          topics
         })
       });
 
@@ -142,9 +130,7 @@ function LearningPlans() {
         ...previous,
         [exchangeId]: {
           title: "",
-          topics: "",
-          sessionDate: "",
-          sessionTime: ""
+          topics: ""
         }
       }));
 
@@ -222,6 +208,21 @@ function LearningPlans() {
     return String(person?._id || person?.id || "");
   };
 
+  // Show Teaching/Learning from the logged-in student's perspective.
+  const getTeachingLearning = (exchange) => {
+    if (!exchange) return { teaching: "", learning: "" };
+
+    const requesterId = String(
+      exchange.requester?._id || exchange.requester || ""
+    );
+    const isRequester = requesterId === currentUserId;
+
+    return {
+      teaching: isRequester ? exchange.teachSkill : exchange.learnSkill,
+      learning: isRequester ? exchange.learnSkill : exchange.teachSkill
+    };
+  };
+
   const getProgress = (topics = []) => {
     if (!topics.length) return 0;
 
@@ -232,40 +233,15 @@ function LearningPlans() {
     return Math.round((completed / topics.length) * 100);
   };
 
-  const formatSession = (date, time) => {
-    if (!date && !time) return "No session scheduled";
+  // A plan belongs to its creator, not to the exchange as a whole.
+  // Both participants may have their own plan for the same exchange.
+  const isOwnPlan = (plan, exchangeId) =>
+    String(plan.exchange?._id || plan.exchange) === String(exchangeId) &&
+    String(plan.createdBy?._id || plan.createdBy) === currentUserId;
 
-    let dateLabel = date;
+  const hasPlan = (exchangeId) => plans.some((plan) => isOwnPlan(plan, exchangeId));
 
-    if (date) {
-      const parsed = new Date(`${date}T00:00:00`);
-
-      if (!Number.isNaN(parsed.getTime())) {
-        dateLabel = parsed.toLocaleDateString([], {
-          year: "numeric",
-          month: "short",
-          day: "numeric"
-        });
-      }
-    }
-
-    if (date && time) return `${dateLabel} at ${time}`;
-    if (date) return dateLabel;
-
-    return time;
-  };
-
-  const hasPlan = (exchangeId) => {
-    return plans.some(
-      (plan) => String(plan.exchange?._id || plan.exchange) === String(exchangeId)
-    );
-  };
-
-  const getPlan = (exchangeId) => {
-    return plans.find(
-      (plan) => String(plan.exchange?._id || plan.exchange) === String(exchangeId)
-    );
-  };
+  const getPlan = (exchangeId) => plans.find((plan) => isOwnPlan(plan, exchangeId));
 
   // Plans are linked to an active exchange, then optionally narrowed to
   // one selected partner/exchange.
@@ -361,12 +337,19 @@ function LearningPlans() {
                       </div>
 
                       <div className="learning-skills">
-                        <p>
-                          <strong>Teaching:</strong> {exchange.teachSkill}
-                        </p>
-                        <p>
-                          <strong>Learning:</strong> {exchange.learnSkill}
-                        </p>
+                        {(() => {
+                          const { teaching, learning } = getTeachingLearning(exchange);
+                          return (
+                            <>
+                              <p>
+                                <strong>Teaching:</strong> {teaching}
+                              </p>
+                              <p>
+                                <strong>Learning:</strong> {learning}
+                              </p>
+                            </>
+                          );
+                        })()}
                       </div>
 
                       {existingPlan ? (
@@ -408,32 +391,17 @@ function LearningPlans() {
                             }
                           />
 
-                          <label>Session Date (optional)</label>
-                          <input
-                            type="date"
-                            min={new Date().toLocaleDateString("en-CA")}
-                            value={form.sessionDate || ""}
-                            onChange={(event) =>
-                              updateForm(
-                                exchange._id,
-                                "sessionDate",
-                                event.target.value
-                              )
-                            }
-                          />
-
-                          <label>Session Time (optional)</label>
-                          <input
-                            type="time"
-                            value={form.sessionTime || ""}
-                            onChange={(event) =>
-                              updateForm(
-                                exchange._id,
-                                "sessionTime",
-                                event.target.value
-                              )
-                            }
-                          />
+                          <label>Coordinate with your partner</label>
+                          <button
+                            type="button"
+                            className="plan-chat-button plan-chat-inline"
+                            onClick={() => {
+                              const partnerId = getOtherPersonId(exchange);
+                              if (partnerId) navigate(`/chat/${partnerId}`);
+                            }}
+                          >
+                            <MessageCircle size={14} aria-hidden="true" /> Chat
+                          </button>
 
                           <button
                             className="learning-create-button"
@@ -483,8 +451,7 @@ function LearningPlans() {
                           key={exchange._id}
                           value={exchange._id}
                         >
-                          {person?.fullName || "SkillSwap Member"} ·{" "}
-                          {exchange.teachSkill} ↔ {exchange.learnSkill}
+                          {person?.fullName || "SkillSwap Member"} — {getTeachingLearning(exchange).teaching} ↔ {getTeachingLearning(exchange).learning}
                         </option>
                       );
                     })}
@@ -540,21 +507,19 @@ function LearningPlans() {
                       </div>
 
                       <div className="plan-meta">
-                        {plan.exchange?.teachSkill && (
-                          <p>
-                            <strong>Exchange:</strong>{" "}
-                            {plan.exchange.teachSkill} ↔{" "}
-                            {plan.exchange.learnSkill}
-                          </p>
-                        )}
-
-                        <p className="plan-session">
-                          <strong><CalendarDays size={14} aria-hidden="true" /> Session:</strong>{" "}
-                          {formatSession(
-                            plan.sessionDate,
-                            plan.sessionTime
-                          )}
-                        </p>
+                        {(() => {
+                          const { teaching, learning } = getTeachingLearning(plan.exchange);
+                          return (
+                            <>
+                              <p>
+                                <strong>Teaching:</strong> {teaching}
+                              </p>
+                              <p>
+                                <strong>Learning:</strong> {learning}
+                              </p>
+                            </>
+                          );
+                        })()}
                       </div>
 
                       <div className="progress-track">

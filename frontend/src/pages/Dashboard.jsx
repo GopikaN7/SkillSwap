@@ -470,7 +470,12 @@ function Dashboard() {
                     <strong>{getOtherPerson(exchange)}</strong>
 
                     <p>
-                      {exchange.teachSkill} ↔ {exchange.learnSkill}
+                      {(() => {
+                        const isRequester = String(exchange.requester?._id || exchange.requester) === String(user._id || user.id || "");
+                        const teaching = isRequester ? exchange.teachSkill : exchange.learnSkill;
+                        const learning = isRequester ? exchange.learnSkill : exchange.teachSkill;
+                        return `${teaching} ↔ ${learning}`;
+                      })()}
                     </p>
                   </div>
 

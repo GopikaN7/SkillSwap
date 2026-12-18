@@ -38,8 +38,6 @@ const createLearningPlan = async (req, res) => {
       exchangeId,
       title,
       topics,
-      sessionDate,
-      sessionTime,
       sessionNote
     } = req.body;
     const userId = req.user.userId;
@@ -74,35 +72,27 @@ const createLearningPlan = async (req, res) => {
       .filter(topic => typeof topic === "string" && topic.trim())
       .map(topic => ({ name: topic.trim() }));
 
+    const cleanSessionNote =
+      typeof sessionNote === "string" ? sessionNote.trim() : "";
+
     if (cleanTopics.length === 0) {
       return res.status(400).json({
         message: "Please add at least one valid topic."
       });
     }
 
-    const cleanSessionDate =
-      typeof sessionDate === "string" ? sessionDate.trim() : "";
-    const cleanSessionTime =
-      typeof sessionTime === "string" ? sessionTime.trim() : "";
-    const cleanSessionNote =
-      typeof sessionNote === "string" ? sessionNote.trim() : "";
 
-    if (
-      (cleanSessionDate && !cleanSessionTime) ||
-      (!cleanSessionDate && cleanSessionTime)
-    ) {
-      return res.status(400).json({
-        message: "Please provide both session date and session time."
-      });
-    }
 
+    // A plan is unique per exchange AND creator, so both exchange
+    // participants can create their own separate plans.
     const existingPlan = await LearningPlan.findOne({
-      exchange: exchangeId
+      exchange: exchangeId,
+      createdBy: userId
     });
 
     if (existingPlan) {
       return res.status(409).json({
-        message: "A learning plan already exists for this exchange."
+        message: "You have already created a learning plan for this exchange."
       });
     }
 
@@ -111,8 +101,6 @@ const createLearningPlan = async (req, res) => {
       createdBy: userId,
       title: title.trim(),
       topics: cleanTopics,
-      sessionDate: cleanSessionDate,
-      sessionTime: cleanSessionTime,
       sessionNote: cleanSessionNote
     });
 
